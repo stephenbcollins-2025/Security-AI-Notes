@@ -974,3 +974,86 @@ AI: This stands for "Artificial Intelligence." It's a way to make computers and 
 AIS: This stands for "Automated Indicator Sharing." It's a way for different organizations to share information about potential cyber threats.
 
 ALE: This stands for "Annualized Loss Expectancy." It's a way to predict how much money a company could lose in a year due to cyber attacks or other disasters.
+
+The technology that provides secure access to websites is called SSL (Secure Sockets Layer) or TLS (Transport Layer Security). It is a protocol that encrypts the communication between the user's web browser and the website server to protect sensitive information, such as login credentials and personal data, from being intercepted by attackers indicated by the "https" prefix in the website URL and a padlock symbol in the browser's address bar. This encryption ensures that the data transmitted between the browser and server remains private and protected from eavesdropping and tampering.
+
+The subsection of the Internet that requires a specialized browser to access and is frequently used by cyber criminals and underground subcultures is called the "Dark Web". The Dark Web is a hidden part of the internet that is not indexed by conventional search engines and can only be accessed using specialized browsers like Tor. 
+
+An encrypted file is a file that has been encoded using encryption algorithms so that only authorized individuals can access the contents of the file. The following statement is true of an encrypted file: 
+
+- The contents of the encrypted file are unreadable without the proper encryption key. 
+
+A worm is a type of malicious software that spreads itself from one computer to another over a network, without requiring any action from the user. Unlike viruses, which require a host program to replicate, worms are standalone software programs that can replicate and spread themselves automatically. Worms can cause significant harm to a network by consuming bandwidth, overloading servers, or stealing sensitive information. It is important to have updated antivirus software and a firewall in place to help prevent and detect the spread of worms and other types of malware.
+
+Adware is a type of software that displays unwanted advertisements on a user's computer. Adware can slow down a computer, interfere with normal computer use, and expose the user to potential security risks, such as unwanted or malicious software installations.
+
+A Trojan is a type of malicious software that is disguised as legitimate software. Trojans are designed to perform unauthorized actions on a computer, such as stealing sensitive information, downloading other malware, or providing remote access to the attacker. Unlike viruses, Trojans do not replicate themselves, but they can still cause significant harm to an infected system. It is important to be cautious when downloading software and to use reputable sources to reduce the risk of infection from Trojans and other types of malware.
+
+Formatting a hard drive prepares it for use by an operating system. This process sets up a file system, checks the drive for errors, and creates a new directory structure.
+
+When a user tries to log in to a system, the password they submit is hashed using a cryptographic function, and the resulting hash is compared to the hash stored in the system's "etc/shadow" file. If the two hashes match, the user is granted access to the system.
+A hash is a type of function that converts data into a seemingly random and unique string of characters. Password cracking tools cannot reverse a hashed password to reveal the original password. Instead, these tools use a wordlist or dictionary of potential passwords and generate hashes for each password in the list. This approach to password cracking is called a brute force attack, and it can be effective if the password is weak or easy to guess. 
+
+Password cracking is the process of trying to guess or crack a password that has been encrypted or hashed for security purposes. Modern password cracking software uses a list of known password hashes as input, and then tries to guess the corresponding password by hashing different combinations of characters and comparing the resulting hash to the input list.
+One popular password cracking software is called John the Ripper, which uses this technique to crack many different types of password hashes. 
+
+https://www.security.org/how-secure-is-my-password/
+
+Sure, here's some information about each of these data units:
+
+1. Bit: The smallest unit of digital data, represented by a 0 or 1.
+
+2. Byte: A group of 8 bits, used to represent a single character of data. For example, the letter "A" is represented by the byte 01000001.
+
+3. Kilobyte (KB): Approximately 1,000 bytes. This is a common unit for measuring the size of small text files or images.
+
+4. Megabyte (MB): Approximately 1 million bytes. This unit is used to measure the size of larger files such as videos, music files, or high-resolution images.
+
+5. Gigabyte (GB): Approximately 1 billion bytes. This unit is used to measure the size of even larger files, such as operating system installations or large databases.
+
+6. Terabyte (TB): Approximately 1 trillion bytes. This is a common unit for measuring the size of hard drives or other large data storage devices.
+
+7. Petabyte (PB): Approximately 1 quadrillion bytes. This unit is used to measure the size of large data sets, such as those used in scientific research or big data analysis.
+
+8. Exabyte (EB): Approximately 1 quintillion bytes. This is an extremely large unit of data and is typically only used in specialized fields such as astronomy or genomics.
+
+9. Zettabyte (ZB): Approximately 1 sextillion bytes. This unit of data is almost unimaginably large and is rarely used outside of theoretical discussions of data storage and processing.
+
+10. Yottabyte (YB): Approximately 1 septillion bytes. This unit of data is beyond the current limits of technology and is mostly used in science fiction or as a thought experiment.
+
+apt install chromium-browser -y
+
+Sure, in the previous demonstration, we covered several commands related to using "sudo" to gain temporary root access on a Linux system:
+
+1. "whoami": This command shows you the username of the currently logged in user.
+
+2. "su": This command allows you to switch to another user, typically the root user, by entering that user's password.
+
+3. "sudo": This command allows you to execute a single command with root privileges. You'll be prompted to enter your own password, rather than the root password.
+
+4. "sudo -l": This command lists the sudo privileges for the current user, including what commands they are allowed to run with sudo.
+
+5. "visudo": This command opens the sudoers file for editing. The sudoers file is used to control which users can run which commands with sudo privileges. It's important to be very careful when editing this file, as any mistakes can have serious security implications.
+
+Hashing is a cryptographic function that takes data as input and translates it to a string of different, random-looking data. The output of a hash function is always the same for the same input, which means that when a password is entered into the system, it is always hashed the same way.
+
+The hashed password is then stored in the /etc/shadow file, and when a user logs in with their password, the hash of the password they entered is compared with the hash stored in the /etc/shadow file. If they match, the user is logged in.
+
+The importance of password length is illustrated by the fact that longer passwords with more random characters take much longer to crack than shorter passwords with less randomness. 
+
+For example, a password consisting of eight identical characters like "jjjjjjjj" can be cracked instantly, while a password consisting of 12 identical characters like "jjjjjjjjjjjj" would take four weeks to crack, and a password consisting of 16 identical characters like "jjjjjjjjjjjjjjjj" would take 35,000 years to crack.
+
+On the other hand, a password with seven random characters like "b4Ei@2!" can be cracked in just seven minutes, while a password with eight random characters like "Jng0i$7w" would take nine hours to crack. A password with 10 random characters like "534Yc8@CmF" would take six years to crack, and a password with 12 random characters like "*%uDiH2^T2n4" would take 34,000 years to crack. Therefore, it is important to use long and complex passwords that are difficult to guess or crack. Additionally, using a combination of upper and lowercase letters, numbers, and special characters can make passwords even more secure.
+
+To use John the Ripper for password cracking, you need to follow two steps. The first step is to create a hashlist file that contains the password hashes you are trying to crack. Each line in the hashlist file should contain the username and the corresponding password hash in a specific format, like "username:hash". You can also extract a password hash from the /etc/shadow file.
+
+The second step is to run John the Ripper with the hashlist file as input. You can also provide a wordlist file to speed up the cracking process. If the password is in the wordlist, it will be cracked quickly. However, if the password is not in the wordlist, it may take a long time to crack. The cracking process can take a long time, especially on large files.
+
+You can check the passwords that have already been cracked by running the command "john --show <hashlist>". John the Ripper is a popular tool for password cracking because it can handle a wide variety of hash types.
+
+sudo FILE stop
+
+sudo bash /home/sysadmin/Documents/setup_scripts/sysadmin/day3_stu_setup.sh
+
+chown [OPTION]... [OWNER][:[GROUP]] FILE...
+if you don't use octal you're unstable
