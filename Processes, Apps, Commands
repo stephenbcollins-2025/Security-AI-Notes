@@ -1051,3 +1051,595 @@ The RMF process is used by federal agencies to comply with the Federal Informati
 | `merge-base` | Find as good common ancestors as possible for a merge | `git merge-base HEAD master` |
 | `merge-file` | Run a three-way file merge | `git merge-file file.txt file.txt.orig file.txt` |
 
+To audit passwords using john, follow these steps:
+
+1. Install the john the ripper password cracking tool on your system using the appropriate package manager for your distribution.
+```
+sudo apt-get install john
+```
+
+2. Create a password file containing the passwords you want to audit. This file can be a copy of the /etc/shadow file, which stores the password hashes for all user accounts on the system.
+```
+sudo cp /etc/shadow /path/to/password/file
+```
+
+3. Use john to audit the password file.
+```
+sudo john /path/to/password/file
+```
+
+To elevate privileges with sudo and su, follow these steps:
+
+1. Make sure your user account is added to the sudo group.
+```
+sudo usermod -aG sudo username
+```
+
+2. Use the sudo command to execute commands as the root user.
+```
+sudo command
+```
+
+3. Use the su command to switch to the root user's shell.
+```
+su -
+```
+
+To create and manage users and groups, use the following commands:
+
+1. To create a new user account, use the useradd command.
+```
+sudo useradd username
+```
+
+2. To create a new group, use the groupadd command.
+```
+sudo groupadd groupname
+```
+
+3. To add a user to a group, use the usermod command with the -aG option.
+```
+sudo usermod -aG groupname username
+```
+
+4. To remove a user from a group, use the gpasswd command.
+```
+sudo gpasswd -d username groupname
+```
+
+To inspect and set file permissions for sensitive files on the system, use the following commands:
+
+1. To inspect file permissions, use the ls command with the -l option.
+```
+ls -l /path/to/file
+```
+
+2. To set file permissions, use the chmod command.
+```
+sudo chmod permissions /path/to/file
+``` 
+
+For example, to ensure that the /etc/shadow file can only be read and written by root, use the following command:
+```
+sudo chmod 0600 /etc/shadow
+```
+1. Download the roulette player data file for the week of March 10 using the following command:
+
+```
+wget https://s3.amazonaws.com/video.udacity-data.com/topher/2019/March/5c7ffa9a_roulette/roulette\ player\ data\ 0310.csv
+```
+
+2. Download the employee dealer schedule file for the week of March 10 using the following command:
+
+```
+wget https://s3.amazonaws.com/video.udacity-data.com/topher/2019/March/5c7ffa9a_roulette/Dealer-schedule-0310.pdf
+```
+
+3. Open the roulette player data file in a spreadsheet application such as Microsoft Excel or Google Sheets.
+
+4. Filter the data to show only the roulette table and the dates of March 10, 12, and 15.
+
+5. Analyze the data for any patterns or anomalies that may indicate cheating.
+
+6. Save the filtered data as a new file for each date (e.g. "roulette player data 0310 filtered.xlsx").
+
+7. Open the employee dealer schedule file in a PDF viewer such as Adobe Acrobat.
+
+8. Analyze the schedule for any dealers working on the roulette table during the dates of March 10, 12, and 15.
+
+9. Save the relevant schedule pages as separate files (e.g. "Dealer schedule 0310 roulette.pdf").
+
+10. Compile all relevant evidence files into a folder for presentation to the prosecution.
+
+Today, we’ll learn how to create scripts and use a tool called cron to automate many of the tasks performed in the last class.
+
+A cron job is a script or command designated to run at periodic, predetermined intervals.
+
+The “cron” in cron job refers to a system daemon that keeps track of when to run scheduled tasks.
+
+A daemon is a computer program that runs as a background process, rather than being directly controlled by an interactive user. 
+
+cron is a robust task scheduler daemon that allows users to schedule repetitive tasks to run on a regular basis.
+
+Daemons are often started at boot up. While other daemons respond to network requests and hardware activity, cron is initiated at designated time intervals. 
+
+Tasks are stored and scheduled in a file called a crontab (cron table).
+
+Each user has their own individual, private crontab. 
+
+Tasks scheduled by users are run under that user’s privilege level.
+
+System crontabs for system level actions.
+
+Root users can have a cron tab too. 
+
+cron Syntax 
+# Backup user directories every Sunday at 2:36 a.m. 
+36 2 * * 0 tar -zcf /var/backups/home. tgz /home 
+tar -zcf /var/backups/home .tgz / home 
+36 2 * * o 
+command to execute 
+day of the week (0-6) (Sunday - 
+(1-12) 
+month 
+day of month (1-31) 
+hour (0-23) 
+minute (0-59) 
+
+crontab 
+Cron jobs run under the same 
+permissions as the user who creates 
+them. A cron job created by user 
+• root 
+root 
+This introduces security risks. Anyone capable of 
+privilege escalation can add a malicious cron job to 
+the root crontab. 
+with root 
+• We'll revisit the risks of using 
+privileges later in the unit. 
+• Best practice is to avoid using the root crontab. 
+Inspecting the root crontab for unauthorized or 
+malicious entries is a critical step in ensuring the 
+integrity of any system that uses it. Let's explore 
+
+The general cron command line syntax:
+crontab [-e | -l | -r]
+• -e edits the current crontab file.
+• -l lists the current crontab file.
+• -r removes the current crontab file.
+• $ crontab -e
+
+www.crontab.guru for config
+
+• crontab -e - Opens the current crontab file in a text editor.
+• crontab -l - Lists the contents of the current crontab file.
+• crontab -r - Removes the current crontab file.
+• crontab -u <username> <crontab file> - Sets the crontab file for the specified user.
+• cron -f <crontab file> - Runs the specified crontab file.
+• cron -l - Lists all crontab files on the system.
+• cron -d <crontab file> - Deletes the specified crontab file.
+• cron -u <username> -l - Lists the crontab file for the specified user.
+The text editor will open with the current crontab file loaded. You can then edit the file as needed. When you are finished editing the file, save it and exit the text editor. The cron daemon will then read the new crontab file and start running the commands that are defined in it.
+For example, if you want to add a new cron job that runs the command /usr/bin/update_database at 10:00 AM every day, you would add the following line to the crontab file:
+0 10 * * * /usr/bin/update_database
+
+`journalctl`, you need to have root or sudo privileges.
+
+- `-f`: Follow the logs in real-time (similar to `tail -f`).
+- `-n <number>`: Show the last <number> of logs.
+- `-S <datetime>`: Show logs starting from the specified date and time.
+- `-U <datetime>`: Show logs up to the specified date and time.
+- `-p <priority>`: Show logs for a specific priority level (0-7).
+- `-k`: Show kernel messages only.
+- `-o <format>`: Set the output format (e.g., `short`, `verbose`, `json`, `export`).
+- `--vacuum-size=<size>`: Limit the disk space used by the journal by removing old logs.
+
+
+Compound commands using &&, |, and file redirects:
+
+1. Using `&&`:
+   - Example 1: Execute multiple commands sequentially, where the next command runs only if the previous one succeeds.
+     ```command1 && command2 && command3
+     ```
+   - Example 2: Run a command and redirect both standard output and standard error to a file.
+     ```bash
+     command > output.txt 2>&1 && echo "Command executed successfully"
+     ```
+
+2. Using `|`:
+   - Example 1: Pipe the output of one command as input to another command.
+     ```bash
+     command1 | command2
+     ```
+   - Example 2: Search for a specific pattern in a file using `grep` and then count the occurrences using `wc`.
+     ```bash
+     grep "pattern" file.txt | wc -l
+     ```
+
+3. File redirects:
+   - Example 1: Redirect standard output to a file, overwriting its content if it exists.
+     ```bash
+     command > output.txt
+     ```
+   - Example 2: Append standard output to a file, preserving its content if it exists.
+     ```bash
+     command >> output.txt
+     ```
+
+Creating and saving alias commands to ~/.bashrc:
+
+To create and save alias commands to your `~/.bashrc` file, follow these steps:
+
+1. Open the `~/.bashrc` file in a text editor.
+   ```bash
+   nano ~/.bashrc
+   ```
+
+2. Add your alias command(s) in the file using the following syntax:
+   ```bash
+   alias alias_name='command'
+   ```
+
+3. Save and exit the file.
+
+4. To apply the changes, either open a new terminal or run the following command:
+   ```bash
+   source ~/.bashrc
+   ```
+
+Editing $PATH variables to include a custom ~/scripts directory:
+
+To edit the $PATH variable to include a custom `~/scripts` directory, follow these steps:
+
+1. Open the `~/.bashrc` file in a text editor.
+   ```bash
+   nano ~/.bashrc
+   ```
+
+2. Add the following line at the end of the file:
+   ```bash
+   export PATH="$PATH:~/scripts"
+   ```
+
+3. Save and exit the file.
+
+4. To apply the changes, either open a new terminal or run the following command:
+   ```bash
+   source ~/.bashrc
+   ```
+
+Now, any executable scripts placed in the `~/scripts` directory can be run directly from the command line without specifying the full path.
+
+Combining Commands: 
+In the previous demo, we covered how to chain commands using the following: 
+> 
+Is > list. txt 
+Is >> list. txt 
+Is -1 | grep '*.txt' 
+mkdir dir; cd dir; touch file; Is -1 
+mkdir dir && cd dir && touch file && Is -I 
+Takes the output of the Is command and 
+sends it into a new .txt file if it does not 
+already exist. 
+Takes the output of the Is command and 
+sends it into a .txt file. If .txt does not 
+exist, it will be created. 
+"Pipes", or sends the output of one 
+command and sends it as the input into 
+the following commands. 
+Each command will run regardless of the 
+outcome of the preceding command. 
+The next command is only run if the 
+previous command was successful. 
+
+1. `$(find / -iname '*.txt' 2>/dev/null)`: Searches for all files with the extension `.txt` in the root directory (`/`) and its subdirectories. The `2>/dev/null` redirects any error messages to `/dev/null`, discarding them.
+
+2. `file $(find / -iname '*.txt' 2>/dev/null)`: Runs the `file` command on the list of found files to display information about each file, such as its type.
+
+3. `> ~/Desktop/text_files`: Redirects the output of the previous command to a file named `text_files` in the `Desktop` directory of the current user's home directory (`~/`).
+
+4. `tail ~/Desktop/text_files`: Displays the last few lines of the `text_files` file, showing the content that was redirected to it.
+
+The command you provided performs the following actions:
+
+1. `cat /etc/passwd`: Reads the contents of the `/etc/passwd` file, which contains information about user accounts on the system.
+
+2. `|`: Pipes the output of the `cat` command (the contents of `/etc/passwd`) to the next command.
+
+3. `grep sysadmin`: Filters the input to only include lines that contain the string "sysadmin". It searches for the occurrence of "sysadmin" in each line of the input.
+
+4. `|`: Pipes the output of the `grep` command (lines containing "sysadmin") to the next command.
+5. `awk -F ':' '{print $6}'`: Uses `awk` to process the input, specifying ":" as the field separator (`-F ':'`). It then extracts and prints the sixth field of each input line, which corresponds to the home directory of the "sysadmin" user.
+
+The command you provided is:
+mkdir dir && cd dor && touch file && ls -l
+
+This command performs the following actions:
+
+1. `mkdir dir`: Creates a new directory named "dir" in the current working directory.
+
+2. `&&`: The double ampersand is used to chain multiple commands together. It ensures that the next command is executed only if the previous command succeeds (returns a zero exit status).
+
+3. `cd dor`: Attempts to change the current working directory to "dor". However, it seems there is a typo in the command, as it should be `cd dir` instead of `cd dor` to change to the newly created directory.
+
+4. `touch file`: Creates a new file named "file" in the current working directory (which should be "dir" after correcting the previous command).
+
+5. `ls -l`: Lists the contents of the current working directory in long format, displaying detailed information about files and directories.
+
+So, after correcting the `cd dor` command to `cd dir`, the command sequence creates a directory named "dir", changes to that directory, creates a file named "file" inside it, and finally lists the contents of the "dir" directory using the `ls -l` command.
+
+The command you provided is:
+
+```
+tcpdump -1 enp0s3 port 443 -v sniffysnif
+
+This command uses the `tcpdump` utility to capture network traffic on interface `enp0s3`. Here's what each option does:
+
+- `-1`: This option sets the capture buffer to a size of 1 packet. It ensures that only a single packet is captured and then tcpdump exits.
+- `enp0s3`: Specifies the network interface to capture traffic on. Replace it with the correct interface name on your system.
+- `port 443`: Filters the captured traffic to only include packets with a source or destination port of 443. In this case, it captures traffic related to the HTTPS protocol.
+- `-v`: Enables verbose output, providing more detailed information about the captured packets.
+- `sniffysnif`: It seems there is a typo or an extra argument "sniffysnif" at the end of the command. If it's intended to be a capture file name, it should be specified after the options and interface name.
+
+To correct the command and capture the packets on interface `enp0s3`, with a capture file named "sniffysnif", you can use the following command:
+
+```
+tcpdump -i enp0s3 port 443 -v -w sniffysnif
+```
+
+1. `head`: The `head` command prints the first 10 lines of the output. By default, it reads from standard input, but you can also provide a file as an argument.
+
+   Example:
+   ```
+   cat file.txt | head
+   ```
+
+2. `tail`: The `tail` command prints the last 10 lines of the output. Like `head`, it can read from standard input or a file.
+
+   Example:
+   ```
+   cat file.txt | tail
+   ```
+
+3. `sort`: The `sort` command sorts the output alphabetically, either in ascending or descending order. It can be used with or without a file argument.
+
+   Example:
+   ```
+   cat file.txt | sort
+   ```
+
+4. `sed`: The `sed` command is a stream editor used for searching and replacing parts of the output based on specified patterns. It operates on a line-by-line basis.
+
+   Example:
+   ```
+   cat file.txt | sed 's/foo/bar/'
+   ```
+
+5. `awk`: The `awk` command is a versatile text-processing tool that allows you to manipulate and extract specific parts of the output. It operates on records and fields within those records.
+
+   Example:
+   ```
+   cat file.txt | awk '{print $1}'
+
+The command `alias lh='ls -lah'` creates an alias named "lh" that represents the command "ls -lah". This allows you to use the alias "lh" as a shorthand for running the "ls -lah" command.
+
+This can be useful to create custom shortcuts or abbreviations for commonly used commands or command combinations. You can define aliases in your shell configuration file, such as ~/.bashrc or ~/.bash_profile, to make them available every time you start a new shell session.
+
+The ~/.bashrc file is a configuration file used by the Bash (Bourne Again SHell) program in Unix-like operating systems. It is located in the user's home directory and is read by Bash when a new shell session is started.
+
+The ~/.bashrc file contains various shell settings, environment variables, and aliases that customize the behavior of the Bash shell for a specific user. It allows users to define their own customizations and preferences, making it a convenient place to set up personalized configurations.
+
+Some common use cases for the ~/.bashrc file include:
+
+1. Setting environment variables: Users can define custom environment variables that will be available in their shell sessions. This can include adding directories to the $PATH variable or setting variables specific to their needs.
+
+2. Creating aliases: Users can define aliases for frequently used commands, allowing them to create shortcuts or abbreviations for complex or lengthy commands.
+
+3. Configuring the shell prompt: Users can customize the appearance and behavior of the shell prompt by modifying the PS1 variable in the ~/.bashrc file.
+
+4. Defining shell functions: Users can define their own shell functions to automate repetitive tasks or create custom commands.
+
+Whenever a new interactive shell session is started, the Bash shell reads and executes the commands in the ~/.bashrc file, applying the defined settings and configurations for that user's shell session.
+
+It's important to note that any changes made to the ~/.bashrc file will only take effect in new shell sessions or when the file is sourced manually using the `source ~/.bashrc` command. Existing shell sessions will not automatically reflect the changes made to the file.
+
+The command `nano ~/.bashrc` opens the file called ".bashrc" located in the user's home directory using the text editor called "nano". This command allows you to edit the contents of the .bashrc file.
+
+After making the desired changes to the .bashrc file, you can save the modifications by pressing Ctrl+O (Write Out) and then Enter to confirm the filename. To exit the nano editor, you can press Ctrl+X.
+
+The command `echo "alias lh='ls -lah'" >> ~/.bashrc && source ~/.bashrc` performs two operations:
+
+1. `echo "alias lh='ls -lah'" >> ~/.bashrc`: This command appends the line `alias lh='ls -lah'` to the end of the `.bashrc` file in the user's home directory. The `alias` command creates a shortcut or alias named "lh" that is associated with the command "ls -lah". This alias allows you to run the command "ls -lah" by simply typing "lh" in the terminal.
+
+2. `source ~/.bashrc`: This command sources or reloads the `.bashrc` file, applying any changes made to it. By running this command, the modifications made to the `.bashrc` file, including the newly added alias, take effect in the current shell session. This allows you to immediately use the "lh" alias without needing to open a new terminal session.
+
+In the terminal, the command "ls -lah" is used to list files and directories in a directory with detailed information. Here's what each part of the command means:
+
+- "ls": It stands for "list" and is a command used to display the contents of a directory.
+- "-l": It is an option that tells the "ls" command to provide the long format output, which includes additional details about the files and directories.
+- "-a": It is another option that instructs the "ls" command to show hidden files and directories as well. By default, the "ls" command does not display files and directories whose names start with a dot (.), which are considered hidden.
+- "-h": This option is used to display file sizes in a more human-readable format, such as using units like "K" for kilobytes, "M" for megabytes, and so on.
+
+So, when you run the "ls -lah" command in the terminal, it will list all files and directories in the current directory, including hidden files, with detailed information like permissions, owner, size, and the last modified timestamp. The file sizes will be displayed in a human-readable format.
+
+Sure. Here are the explanations of the operators you mentioned:
+• = : Checks if two strings are equal. For example, the following expression will evaluate to True:
+"hello" = "hello"
+• != : Checks if two strings are not equal. For example, the following expression will evaluate to True:
+"hello" != "world"
+• -eq : Checks if two integers are equal. For example, the following expression will evaluate to True:
+10 -eq 10
+• -ne : Checks if two integers are not equal. For example, the following expression will evaluate to True:
+10 -ne 11
+• -gt : Checks if one integer is greater than another. For example, the following expression will evaluate to True:
+0 -gt 9
+• -lt : Checks if one integer is less than another. For example, the following expression will evaluate to True:
+10 -lt 11
+• -d /path_to/directory : Checks for existence of a directory. For example, the following expression will evaluate to True if the directory "/tmp" exists:
+-d /tmp
+• -f /path_to/file : Checks for existence of a file. For example, the following expression will evaluate to True if the file "/tmp/myfile.txt" exists:
+-f /tmp/myfile.txt
+
+Sure. The required boiler plate line to add to the top of a bash script so that your computer knows it's a bash script is:
+#!/bin/bash
+This line tells the computer that the file is a bash script and that it should be executed using the bash shell.
+Here is an example of a bash script with the required boiler plate line at the top:
+#!/bin/bash
+# This is a simple bash script that prints "Hello, world!"
+echo "Hello, world!"
+This script will print the following output to the console:
+Code snippet
+Hello, world!
+
+Sure. In bash, a list is a sequence of values that are enclosed in square brackets. For example, the following is a list of three strings:
+Code snippet
+["a", "b", "c"]
+You can access the individual values in a list by using their index. The index starts at 0, so the first value in the list is at index 0, the second value is at index 1, and so on. For example, the following command will print the first value in the list:
+Code snippet
+echo "${list[0]}"
+This will print the following output:
+Code snippet
+a
+You can also use the for loop to iterate over a list. The following command will print each value in the list, one per line:
+Code snippet
+for i in "${list[@]}"; do
+  echo $i
+done
+This will print the following output:
+Code snippet
+a
+b
+c
+In bash, you can also create variables that contain lists. To do this, you use the declare keyword. For example, the following command will create a variable called my_list that contains the list of strings ["a", "b", "c"]:
+Code snippet
+declare -a my_list=( "a" "b" "c" )
+You can then access the values in the list using the variable name. For example, the following command will print the first value in the list:
+Code snippet
+echo "${my_list[0]}"
+This will print the following output:
+Code snippet
+a
+You can also use the for loop to iterate over a list that is stored in a variable. The following command will print each value in the list, one per line:
+Code snippet
+for i in "${my_list[@]}"; do
+  echo $i
+done
+This will print the following output:
+Code snippet
+a
+b
+c
+I hope this helps! Let me know if you have any other questions.
+
+In shell scripting, a list is a sequence of commands that are executed sequentially. Lists allow you to control the flow of execution and perform multiple operations based on certain conditions. There are two types of lists: AND lists and OR lists.
+
+1. AND Lists:
+   - Syntax: `command1 && command2`
+   - The commands in an AND list are executed sequentially.
+   - The subsequent command (`command2`) is executed only if the preceding command (`command1`) succeeds (returns a zero exit status).
+   - If any command in the list fails (returns a non-zero exit status), the subsequent commands are not executed.
+
+2. OR Lists:
+   - Syntax: `command1 || command2`
+   - The commands in an OR list are executed sequentially.
+   - The subsequent command (`command2`) is executed only if the preceding command (`command1`) fails (returns a non-zero exit status).
+   - If any command in the list succeeds (returns a zero exit status), the subsequent commands are not executed.
+
+Lists are commonly used in conditional statements and control structures to perform different actions based on the success or failure of preceding commands.
+
+Example:
+
+```
+# AND list example
+command1 && command2 && command3
+
+# OR list example
+command1 || command2 || command3
+```
+
+In the above examples, `command2` and `command3` are executed only if `command1` succeeds in the case of an AND list, or if `command1` fails in the case of an OR list.
+
+Yes, in bash, the symbols @ and * can be used to represent all. For example, the following command will print the names of all files in the current directory:
+Code snippet
+ls *
+This will print the following output:
+Code snippet
+file1
+file2
+file3
+You can also use the @ symbol to represent all the files in a list. For example, the following command will print the names of all the files in the list my_list:
+Code snippet
+ls "${my_list[@]}"
+This will print the same output as the previous command.
+The * symbol can also be used to represent all the files in a directory that match a certain pattern. For example, the following command will print the names of all the files in the current directory that end in .txt:
+Code snippet
+ls *.txt
+This will print the following output:
+Code snippet
+file1.txt
+file2.txt
+file3.txt
+I hope this helps! Let me know if you have any other questions.
+
+Yes, the dollar sign ($) is used to access a variable in bash. For example, if you have a variable called my_variable that is set to the value "hello", then the following command will print the value of the variable:
+Code snippet
+echo $my_variable
+This will print the following output:
+Code snippet
+hello
+You can also use the dollar sign to access the value of a variable in a command. For example, the following command will create a new file called hello.txt and write the value of the variable my_variable to the file:
+Code snippet
+echo $my_variable > hello.txt
+This will create a new file called hello.txt in the current directory and write the value of the variable my_variable to the file.
+I hope this helps! Let me know if you have any other questions.
+
+Sure. In bash, an index is a number that is used to access a value in a list. The index starts at 0, so the first value in the list is at index 0, the second value is at index 1, and so on. For example, if you have a list called my_list that contains the values "a", "b", and "c", then the following command will print the first value in the list:
+Code snippet
+echo "${my_list[0]}"
+This will print the following output:
+Code snippet
+a
+You can also use the for loop to iterate over a list and access the values in the list by their index. The following command will print each value in the list, one per line:
+Code snippet
+for i in "${my_list[@]}"; do
+  echo $i
+done
+This will print the following output:
+Code snippet
+a
+b
+c
+I hope this helps! Let me know if you have any other questions.
+
+Sure. To convert the range 0..5 to a list 0-5, you can use the following bash command:
+Code snippet
+list=(0 1 2 3 4 5)
+This will create a list called list that contains the values 0, 1, 2, 3, 4, and 5.
+You can also use the following bash command to create a list from a range:
+Code snippet
+list=( $(seq 0 5) )
+This will create a list called list that contains the values 0, 1, 2, 3, 4, and 5.
+I hope this helps! Let me know if you have any other questions.
+
+Command expansion and list scripting are two different ways to execute commands in a shell script.
+Command expansion is a feature of the shell that allows you to execute a command and then use the output of that command as input to another command. For example, the following command will list all of the files in the current directory and then use that list to create a new directory for each file:
+Code snippet
+for file in *; do mkdir "$file"; done
+List scripting is a more complex way to execute commands in a shell script. It involves creating a list of commands and then executing the list one command at a time. For example, the following script will list all of the files in the current directory and then create a new directory for each file:
+Code snippet
+#!/bin/bash
+# Create a list of all of the files in the current directory.
+files=( * )
+# Iterate over the list of files and create a new directory for each file.
+for file in "${files[@]}"; do
+  mkdir "$file"
+done
+Command expansion is generally simpler to use than list scripting, but it is less flexible. List scripting is more complex to use, but it is more flexible and allows you to execute more complex commands.
+Here is a table that summarizes the key differences between command expansion and list scripting:
+Feature	Command Expansion	List Scripting
+Ease of use	Simpler	More complex
+Flexibility	Less flexible	More flexible
+Complexity	Less complex	More complex
+Ultimately, the best way to execute commands in a shell script depends on the specific needs of the script. If you need to execute simple commands, command expansion is a good option. If you need to execute more complex commands or need more flexibility, list scripting is a better option.
+
