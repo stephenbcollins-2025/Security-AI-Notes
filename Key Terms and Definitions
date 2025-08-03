@@ -470,3 +470,78 @@ Operating Systems: Understanding of operating systems is necessary for security 
 Virtualization technology is used extensively in IT organizations for research lab development, malware analysis, and reverse engineering. Tools such as VMware and VirtualBox allow security professionals to create virtual environments for testing and experimentation without affecting the production environment.
 
 Database Modeling: Knowledge of database modeling is useful for threat modeling and incident investigation. Tools such as Maltego allow security professionals to visualize and analyze complex relationships between entities and identify potential security risks. For example, a security analyst might use Maltego to investigate a data breach by mapping out the relationships between the compromised systems and the stolen data.
+
+One of the types of attacks that we learn about is physical vs virtual attacks. Physical attacks involve someone physically accessing a computer or system, while virtual attacks are done through the internet. There are different types of phishing attacks like spear phishing, whaling, vishing, and smishing, which all have specific targets and methods. The best defense against these types of attacks is awareness and training.
+
+Passive reconnaissance is a type of information gathering that doesn't send packets to the target, but instead relies on public sources such as Google searches, phone calls, and WHOIS lookups.
+• Social engineering involves manipulating people into divulging sensitive information. Examples of social engineering include phishing, which uses deceptive emails to trick users into clicking on links or entering login credentials; and pretexting, which involves inventing a scenario to gain the target's trust and obtain information.
+• Watering hole attacks are a type of cyber attack where the attacker infects a legitimate website that is likely to be visited by members of the target organization. 
+• Active discovery is a more aggressive approach to information gathering, often involving techniques such as port scanning with tools like Nmap and Metasploit.
+• Typosquatting, also known as URL hijacking, is a type of attack where attackers register domain names that are very similar to legitimate sites with the intention of tricking users into visiting their malicious site instead.
+• Influence campaigns are a type of hybrid warfare where attackers leverage media platforms to spread disinformation or manipulate public opinion.
+
+These are various tactics that can be used in social engineering attacks to manipulate individuals into providing sensitive information or performing certain actions:
+• Authority: An attacker may claim to have a position of authority or responsibility to convince someone to comply with their request.
+• Intimidation: Threatening someone with negative consequences if they don't comply with the attacker's request.
+• Consensus: Claiming that others have done the same thing in the past to make the target feel like it's a common practice.
+• Scarcity: Creating a sense of urgency by making the target believe that there's a limited chance of opportunity or access.
+• Familiarity: Appealing to the target's liking or personal connection to establish a rapport and gain their trust.
+• Trust: Building a relationship with the target based on trust to increase the chances of getting them to comply with the attacker's request.
+• Urgency: Creating a sense of time pressure to get the target to act quickly without thinking too much.
+
+In cybersecurity, vulnerability refers to any weakness or flaw in a system that can be exploited by attackers to violate the system's security policy.
+A threat, on the other hand, is an event or circumstance that has the potential to cause harm to an organization. 
+An exploit is a specific technique or tool that attackers can use to take advantage of a vulnerability in a system.
+Finally, risk is the probability or likelihood of an event occurring and the potential impact it would have if it did occur. 
+
+Human factors refer to the actions of people that may unintentionally or intentionally cause security breaches, such as sharing passwords or falling for phishing scams.
+Internal factors refer to security breaches that originate within the organization, such as disgruntled employees or inadequate security policies.
+External threats are caused by outside entities that aim to breach the security of the IT system, such as hackers or natural disasters.
+Malicious events refer to intentional actions taken by external entities to cause harm to the system, such as installing viruses, Trojans, or worms.
+
+One type of attack is a dictionary attack, which uses a program to try every word in a dictionary to guess passwords. 
+Another type of attack is a bot or botnet, which is a group of computers used to launch attacks. 
+The text also discusses physical attacks, such as dropping a Trojan virus on a USB drive, card cloning, and skimming. 
+ cloud-based vs on-premise systems. Cloud-based systems offer more security against DDoS attacks and limit the spectrum of attacks to worry about, but on-premise systems offer more control over the full stack for legacy systems.
+
+USB drives can also be used to drop Trojan viruses onto a system, and card cloning can occur through RFID and skimming. 
+Adversarial AI attacks can involve data poisoning, where the attacker feeds the machine bad data to achieve a specific outcome.
+Supply chain attacks involve compromising hardware prior to installation
+island hopping is a tactic where attackers target a less secure third-party company to gain access to a primary target's network.
+
+• mobile device management (MDM) software: Alice wants to access company data from her personal smartphone. The MDM software installed on her phone ensures that her device is compliant with the company's security policies and encrypts any data transmitted between the phone and the company's servers.
+• Cloud storage service: Bob wants to store sensitive data in the cloud. He uses a cloud storage service that encrypts his data at rest and in transit, and only allows access to authorized users with proper authentication and authorization.
+Message Integrity ensures that a message is not altered in transit or afterwards without detection. This can be achieved by using techniques such as checksums and digital signatures. 
+Access and Availability ensure that services are accessible and available to users when needed. This can be achieved through techniques such as redundancy and load balancing. 
+
+1. MFA / Forced Reset / Limit Attempts: Multi-factor authentication (MFA) is a security measure that requires users to provide two or more forms of authentication to access their accounts. 
+2. forced reset involves requiring users to change their passwords at regular intervals to prevent attackers from accessing their accounts for an extended period of time. 
+3. Password Spraying: This type of attack involves trying the same password on many different accounts to avoid being locked out or having to solve a CAPTCHA or MFA challenge. This can be effective if the attacker has a list of usernames and can try the same password on all of them. 
+4. Offline Attack: An offline attack involves attempting to obtain passwords from a captured database or packet scan.
+5. Online Attack: An online attack can be done through web or wifi attacks, which exploit vulnerabilities in the software or hardware used by the system. 
+6. 
+7. Plaintext/Unencrypted: Plaintext or unencrypted passwords are passwords that are not protected by encryption. 
+8. 
+9. Brute Force: Brute force attacks involve attempting all possible password combinations until the correct one is found. 
+Cryptographic salts are a way to protect passwords from being hacked by attackers who use precomputed values of commonly used hash passwords. Salts add random data to a password before it is hashed, which reduces the power of an attack that uses rainbow tables to crack passwords.
+
+• CARD CLONING - RFID:  This type of attack can occur when a criminal uses an RFID scanner to capture the information from someone's credit card as they walk by. 
+• SKIMMING - CARD READERS USED TO CLONE CODE / ATMs: This is similar to card cloning, but instead of using an RFID scanner, criminals use a skimming device
+• Collision Attack: This is an attack on a cryptographic hash function where an attacker tries to find two different inputs that produce the same hash output. This can compromise the integrity of the hash function and can be used to bypass security mechanisms.
+• Downgrade Attack: This type of attack happens when a protocol or system is downgraded from a higher mode or version to a lower-quality mode or lower version. 
+• Padding Oracle Attack: This is a type of attack that takes advantage of a vulnerability in a cryptographic protocol that allows an attacker to decrypt ciphertext without knowledge of the encryption key. It involves exploiting the way padding is handled in the protocol to reveal the plaintext.
+• TLS (Transport Layer Security): This is a protocol used to provide secure communication over the internet. It is commonly used to encrypt data between web browsers and servers, and to secure email communication.
+
+PASTA, STRIDE, and OWASP are all frameworks used in cybersecurity for identifying and analyzing possible threats and risks to computer systems and applications. 
+
+PASTA, which stands for "Process for Attack Simulation and Threat Analysis," aims to align business objectives with technical requirements in order to develop effective security strategies. 
+
+STRIDE, on the other hand, focuses on identifying potential failures in the system being modeled. STRIDE is an acronym that stands for Spoofing, Tampering, Repudiation, Information disclosure, DoS (Denial of Service), and Elevation of Privilege, which are the categories of potential system failures that it considers. 
+
+OWASP, or the Open Web Application Security Project, is primarily used for analyzing and addressing security issues in web and desktop applications. It identifies possible threats, prioritizes risks, and helps plan mitigation strategies. 
+
+• There are three common types of alternate sites: hot sites, cold sites, and warm sites.
+	• A hot site is one that is ready to go and running at all times, and can immediately continue operations. It will have equipment set up with current available data. While costly, hot sites are important to have for mission-critical data.
+	• A cold site is a space with very little setup. These are typically not set up until a disaster occurs, and there should be a strategy in place for rapid setup. While the costs of maintaining a cold site are less expensive, these are not ideal for mission-critical data.
+	• A warm site is in between. For example, servers, hardware, software, and other equipment might be set up but not be loaded with the latest data. There should be a plan for getting this data in place.
+
