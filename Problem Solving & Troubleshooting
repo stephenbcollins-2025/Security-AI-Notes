@@ -41,3 +41,39 @@
 • Telling people what's happening if something bad happens (Communication and Reporting)
 • Checking to make sure everything is working okay (Audit and Metrics)
 • Always trying to make things better and safer (Continuous Improvement)
+
+1. Stop the service using the appropriate command:
+    
+    a. FTP: `sudo systemctl stop vsftpd`
+    
+    b. Telnet: `sudo systemctl stop xinetd`
+    
+    c. IMAP/POP3: `sudo systemctl stop dovecot`
+    
+2. Verify that the service has been stopped by running the command:
+    
+    `sudo systemctl status <service>`
+    
+    a. FTP: `sudo systemctl status vsftpd`
+    
+    b. Telnet: `sudo systemctl status xinetd`
+    
+    c. IMAP/POP3: `sudo systemctl status dovecot`
+    
+    The output of this command should indicate that the service is inactive (i.e. not running).
+    
+3. Disable the service using the appropriate command:
+    
+    a. FTP: `sudo systemctl disable vsftpd`
+    
+    b. Telnet: `sudo systemctl disable xinetd`
+    
+    c. IMAP/POP3: `sudo systemctl disable dovecot`
+    
+4. Remove the service from the system using the appropriate command:
+    
+    a. FTP: `sudo apt-get remove vsftpd`
+    
+    b. Telnet: `sudo apt-get remove telnetd xinetd`
+    
+    c. IMAP/POP3: `sudo apt-get remove dovecot-imapd dovecot-pop3d`
