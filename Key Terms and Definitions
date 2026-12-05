@@ -427,7 +427,6 @@ Note the following about wildpwn.py:
 The attacker cannot simply run .webscript on their own, because they don’t have root privileges. They must wait for the system administrator to run it in order to later impersonate them.
 
 
-
 When configuring a network to allow a single computer on a particular jack, the best way to achieve this is by using sticky ports. Sticky ports allow a network administrator to set up the network in a way that locks a particular jack or port to a specific computer by designating its MAC address. This means that if any other computer tries to plug into that port, the port will shut down and prevent unauthorized access.
 
 In Linux, an admin account, also known as root, has more power and permissions over a standard user account. While some tasks may require root access to perform, many basic tasks can be done with standard user permissions.
@@ -454,7 +453,6 @@ The root directory (/) is the top-level directory that contains all other direct
 /etc directory contains configuration files that define how the system runs and who can use it. 
 
 /sbin directory contains system binaries that are essential for system maintenance and administrative tasks. 
-
 
 
 Intrusion Detection is a security measure that helps identify and mitigate malicious activity in computer systems. There are two types of Intrusion Detection: network-based and host-based. Network-based Intrusion Detection involves monitoring network traffic to identify potential attacks, while host-based Intrusion Detection involves monitoring individual computer systems for signs of malicious activity. Examples of Intrusion Detection tools include Snort, Suricata, and Bro. 
@@ -999,7 +997,7 @@ One popular password cracking software is called John the Ripper, which uses thi
 
 https://www.security.org/how-secure-is-my-password/
 
-Sure, here's some information about each of these data units:
+Data units:
 
 1. Bit: The smallest unit of digital data, represented by a 0 or 1.
 
@@ -1023,7 +1021,7 @@ Sure, here's some information about each of these data units:
 
 apt install chromium-browser -y
 
-Sure, in the previous demonstration, we covered several commands related to using "sudo" to gain temporary root access on a Linux system:
+Commands for using "sudo" to gain temporary root access on a Linux system:
 
 1. "whoami": This command shows you the username of the currently logged in user.
 
@@ -1162,7 +1160,7 @@ Here are some of the drawbacks of using gpedit:
 • Can be used by malicious actors to gain access to your computers
 Overall, gpedit is a powerful tool that can be used to improve the security and manageability of Windows computers. However, it is important to use gpedit with caution.
 
-Sure, here is a list of the top 100 ports with their descriptions:
+Common ports and their descriptions:
 Port Number	Protocol	Description
 20	TCP	File Transfer Protocol (FTP) data connection
 21	TCP	File Transfer Protocol (FTP) control connection
@@ -1201,7 +1199,7 @@ Port Number	Protocol	Description
 3702	TCP	Trivial File Transfer Protocol (TFTP)
 49152-65535	Dynamic	Dynamic and/or private
 
-Sure. A port in computing can be compared to a door in a house. Just like a door allows people to enter and exit a house, a port allows data to enter and exit a computer.
+A port in computing can be compared to a door in a house. Just like a door allows people to enter and exit a house, a port allows data to enter and exit a computer.
 There are many different types of ports, just like there are many different types of doors. Some common types of ports include:
 • Ethernet ports are used to connect computers to a local area network (LAN).
 • USB ports are used to connect a variety of devices to a computer, such as printers, cameras, and storage devices.
@@ -1333,7 +1331,7 @@ Here are some examples of fully connected topologies:
 • A peer-to-peer network
 If you are considering using a fully connected topology, you should carefully weigh the advantages and disadvantages to determine if it is the right choice for your network.
 
-Sure, here are some information about routers, switches, and hubs:
+Routers, switches, and hubs:
 • Routers: Routers are devices that connect two or more networks together. They are responsible for routing data packets between networks, which is how devices on different networks can communicate with each other. Routers use a routing table to determine the best path for data to travel between networks. 
 • Switches: Switches are devices that connect devices on the same network together. They are responsible for forwarding data frames between devices, which is how devices on the same network can communicate with each other. Switches use a switching table to determine which port to send a data frame to. 
 • Hubs: Hubs are devices that connect multiple devices together on a single network. They are responsible for repeating data frames to all connected devices. Hubs are not as efficient as switches, and they can cause collisions when multiple devices try to send data at the same time. 
@@ -1344,9 +1342,8 @@ Purpose	Connects two or more networks together	Connects devices on the same netw
 Function	Routes data packets between networks	Forwards data frames between devices	Repeats data frames to all connected devices
 Efficiency	Efficient	Efficient	Inefficient
 Collisions	Can cause collisions	Does not cause collisions	Can cause collisions
-I hope this helps!
 
-Sure. WAP stands for Wireless Application Protocol. It is a set of standards that allows mobile devices to access the Internet and other information services. WAP was developed by the Wireless Application Protocol Forum (WAP Forum), which was founded in 1998.
+WAP stands for Wireless Application Protocol. It is a set of standards that allows mobile devices to access the Internet and other information services. WAP was developed by the Wireless Application Protocol Forum (WAP Forum), which was founded in 1998.
 WAP uses a different set of protocols than the Internet, which is why it is sometimes referred to as the "Wireless Internet." WAP uses a simpler subset of the HTTP protocol, called Wireless Hypertext Transfer Protocol (WHTTP), and a markup language called Wireless Markup Language (WML). WML is similar to HTML, but it is designed for small screens and limited bandwidth.
 WAP devices typically use a microbrowser to access WAP content. A microbrowser is a small, simplified web browser that is designed for mobile devices. Microbrowsers do not have all of the features of full-size web browsers, but they are sufficient for many tasks, such as browsing the web, checking email, and reading news.
 WAP has been criticized for being slow and unreliable. However, it has also been praised for its simplicity and ease of use. WAP is a popular way for mobile users to access the Internet and other information services.
