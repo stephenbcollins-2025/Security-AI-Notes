@@ -105,3 +105,12 @@ sudo cp /etc/shadow /path/to/password/file
 ```bash
 sudo john /path/to/password/file
 ```
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [FIPS 197, Advanced Encryption Standard (AES)](https://csrc.nist.gov/pubs/fips/197/final)
+- [NIST SP 800-175B Rev. 1, Guideline for Using Cryptographic Standards](https://csrc.nist.gov/pubs/sp/800/175/b/r1/final)
+- [NIST SP 800-63B, Digital Identity Guidelines: Authentication](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- [John the Ripper documentation (Openwall)](https://www.openwall.com/john/doc/)

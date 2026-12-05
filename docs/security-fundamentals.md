@@ -254,3 +254,15 @@ The field of cybersecurity encompasses a wide range of technologies, processes, 
 A packet sniffer is a tool that monitors and captures network traffic, which can be used for legitimate purposes by network managers to analyze traffic patterns and diagnose issues. However, hackers can also use packet sniffers to intercept sensitive data, such as login credentials, and use them for malicious purposes.
 
 Code injection is another type of attack that involves inserting malicious code into an application, which is then executed when the application is run. This can be used to steal information, modify data, or even take control of the targeted system.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [NIST CSRC Glossary](https://csrc.nist.gov/glossary)
+- [NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final)
+- [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
+- [NIST SP 800-61 Rev. 3, Incident Response Recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [MITRE ATT&CK](https://attack.mitre.org/)
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [OWASP Cheat Sheet Series (SQL injection, XSS, session management)](https://cheatsheetseries.owasp.org/)

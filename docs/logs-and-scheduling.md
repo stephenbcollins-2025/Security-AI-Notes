@@ -137,21 +137,25 @@ crontab [-e | -l | -r]
 - -e edits the current crontab file.
 - -l lists the current crontab file.
 - -r removes the current crontab file.
-- $ crontab -e
 
-- www.crontab.guru for config
+- Use [crontab.guru](https://crontab.guru) to check a schedule expression.
 
 - crontab -e - Opens the current crontab file in a text editor.
 - crontab -l - Lists the contents of the current crontab file.
 - crontab -r - Removes the current crontab file.
-- crontab -u <username> <crontab file> - Sets the crontab file for the specified user.
-- cron -f <crontab file> - Runs the specified crontab file.
-- cron -l - Lists all crontab files on the system.
-- cron -d <crontab file> - Deletes the specified crontab file.
-- cron -u <username> -l - Lists the crontab file for the specified user.
+- crontab -u <username> -l - Lists another user's crontab (requires root).
 
 The text editor will open with the current crontab file loaded. You can then edit the file as needed. When you are finished editing the file, save it and exit the text editor. The cron daemon will then read the new crontab file and start running the commands that are defined in it.
 
 For example, if you want to add a new cron job that runs the command /usr/bin/update_database at 10:00 AM every day, you would add the following line to the crontab file:
 
 0 10 * * * /usr/bin/update_database
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [crontab(5) manual page](https://man7.org/linux/man-pages/man5/crontab.5.html)
+- [journalctl(1) manual page](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html)
+- [logrotate(8) manual page](https://man7.org/linux/man-pages/man8/logrotate.8.html)
+- [Filesystem Hierarchy Standard 3.0](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html)

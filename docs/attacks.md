@@ -80,7 +80,13 @@ A backdoor is a type of malware that allows hackers to bypass security systems a
 
 ## The 80/20 rule
 
-The 80/20 rule is a networking principle that suggests that 80% of all network traffic should remain local, while the remaining 20% should be routed towards a permanent VPN (Virtual Private Network). This principle helps to ensure that network traffic remains secure and efficient. For instance, a company might use a VPN to securely connect remote workers to the company's internal network, while still ensuring that the majority of network traffic remains local.
+The 80/20 rule is a classic network design guideline, not a VPN rule. It says that about 80% of traffic on a LAN segment should stay local, between devices on the same segment, and only about 20% should cross a router to other segments or the backbone. Designers used it to decide where to place servers and how to size links.
+
+Today the ratio is often reversed, sometimes called the 20/80 rule, because most traffic goes to central data centers, the internet and cloud services rather than staying on the local segment.
+
+A separate 80/20 rule applies to DHCP. Two DHCP servers can share a scope so that one hands out about 80% of the addresses and the other about 20%. If the main server fails, clients can still get addresses.
+
+> **At work:** When traffic patterns change, for example after moving apps to the cloud, revisit firewall placement, link capacity and where you collect network logs.
 
 ## Cross-site scripting (XSS)
 
@@ -91,3 +97,13 @@ Cross-site scripting (XSS) is a type of cyber attack where malicious code is inj
 Wi-Fi attacks are a common form of cyber attack that can be used to exploit vulnerabilities in public Wi-Fi networks. These attacks can include sniffing, where a hacker intercepts and reads data that is being transmitted over the network, brute force attacks, where a hacker tries to guess a user's login credentials by trying a large number of combinations, war-driving, where a hacker drives around looking for vulnerable Wi-Fi networks, and karma attacks, where a hacker impersonates a trusted Wi-Fi network to intercept data.
 
 Overall, public Wi-Fi networks can pose significant cybersecurity risks, and it is important for IT professionals to understand how to protect against these risks. By implementing appropriate security measures and educating users on best practices for using public Wi-Fi, organizations can help minimize the risk of cyber attacks and protect their data and systems.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [MITRE ATT&CK](https://attack.mitre.org/)
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [OWASP Cheat Sheet Series (SQL injection, XSS, session management)](https://cheatsheetseries.owasp.org/)
+- [NIST SP 800-63B, Digital Identity Guidelines: Authentication](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131)

@@ -78,20 +78,18 @@ To extract files from a tar archive with bzip2 compression:
 tar -xjvf archive.tar.bz2
 ```
 
-```bash
 In the `tar` command, the `-W` or `--verify` option is used to verify the archive after it is created. When you specify the `-W` option, `tar` will read the archive file and compare the checksums of the files in the archive with the actual files on the disk to ensure that the archive was created correctly and that the files were not corrupted during the archiving process. This option can be useful for ensuring that your archives are reliable and have not been corrupted, especially when transferring them to other systems or backing them up.
 
-Arguments:
+**Arguments:**
+
 - `file(s)`: specifies the file(s) to be archived or extracted
 - `directory`: specifies the directory to be archived or extracted
 
-Example usage:
+- Example usage:
 - Create a compressed tar archive of a directory: `tar -czvf archive.tar.gz directory/`
 - Extract files from a compressed tar archive: `tar -xzvf archive.tar.gz`
 - Create an uncompressed tar archive of multiple files: `tar -cvf archive.tar file1.txt file2.txt`
 - Extract a single file from an uncompressed tar archive: `tar -xvf archive.tar file1.txt`
-
-```
 
 ## Full, incremental and differential backups
 
@@ -282,3 +280,11 @@ Using Checkpoints and Wildcards to Exploit a System
     - Leaving the final malware in a hidden directory called .cache, within a hidden file called .cachefile, is a very subtle and stealthy deployment method. The administrator will have no idea that the file has been created, and will not see either the .cache directory or the .cachefile unless they list all files with the -a flag.
 
 The attacker cannot simply run .webscript on their own, because they don’t have root privileges. They must wait for the system administrator to run it in order to later impersonate them.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [GNU tar manual](https://www.gnu.org/software/tar/manual/)
+- [GNU gzip manual](https://www.gnu.org/software/gzip/manual/)
+- [MITRE ATT&CK](https://attack.mitre.org/)

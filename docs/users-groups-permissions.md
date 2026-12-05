@@ -13,47 +13,25 @@ chown [OPTION]... [OWNER][:[GROUP]] FILE...
 
 ## chmod examples
 
-```bash
-chmod examples with descriptions:
-```
+`chmod` changes a file's permissions. In symbolic mode you name **who** (`u` owner, `g` group, `o` others, `a` all three), an **operator** (`+` add, `-` remove, `=` set exactly) and the **permissions** (`r` read, `w` write, `x` execute). Permissions you don't mention are left as they were.
 
-Change the permissions of a file to read-only for the owner:
+| Command | What it does |
+|---|---|
+| `chmod a-w file` | Removes write permission from owner, group and others, so nobody can modify the file (read-only for everyone) |
+| `chmod o-rwx directory` | Removes all permissions from others, so users outside the owner and group can't list, enter or change the directory |
+| `chmod u+rw,g+rw file` | Adds read and write for the owner and the group. Others' permissions don't change |
+| `chmod u+rwx,g+rwx,o+x directory` | Gives the owner and group full access, and lets others pass through (`x`) the directory without listing it |
 
-```bash
-chmod a-w file
-```
+**Octal mode** sets all permissions at once: read = 4, write = 2, execute = 1, added up for owner, group and others.
 
-This command will change the permissions of the file `file` to read-only for the owner. The stands for all, the `-w` stands for write, and the `file` is the name of the file.
+| Octal | Symbolic | Typical use |
+|---|---|---|
+| `chmod 600 file` | `rw-------` | Private files, such as SSH keys |
+| `chmod 640 /etc/shadow` | `rw-r-----` | Owner can edit; group (usually `shadow`) can read |
+| `chmod 644 file` | `rw-r--r--` | Normal files that everyone may read |
+| `chmod 755 script.sh` | `rwxr-xr-x` | Programs and directories |
 
-Change the permissions of a directory to read-only for everyone:
-
-```bash
-chmod o-rwx directory
-```
-
-a in the command
-
-This command will change the permissions of the directory `di rectory` to read-only for everyone. The `o` in the command stands for other, the `-r` stands for read, the `-w` stands for write, and the `-x` stands for execute.
-
-Change the permissions of a file to read-write for the owner and group, and read-only for everyone else:
-
-```bash
-chmod u+rw,g+rw file
-```
-
-This command will change the permissions of the file `file` to read-write for the owner and group, and read-only for everyone else. The `u` in the command stands for owner, the `g` stands for group, the 'o' stands for other, the
-
-`+` stands for add, the `r` stands for read, and the 'w' stands for write.
-
-Change the permissions of a directory to read-write for the owner and group, and execute for everyone else:
-
-```bash
-chmod u+rwx,g+rwx,o+x directory
-```
-
-This command will change the permissions of the directory `di rectory` to read-write for the owner and group, and execute for everyone else. The `u` in the command stands for owner, the 'g `stands for group, the` o' stands for other, the `+` stands for add, the `r` stands for read, the 'w' stands for write, and the `x` stands for execute.
-
-These are just a few of the many code examples that are available. For more information, please consult the documentation for your operating system.
+Check the result with `ls -l file`.
 
 ## Creating and managing users and groups
 
@@ -164,17 +142,15 @@ To check a user's UID and GID, you can use the following command:
 ```bash
 id username
 
+```
+
 2. **Make sure that only the sysadmin account is in the sudoers group.**
 
 The sudoers group is a group of users who have administrative privileges on a Linux system. To make sure that only the sysadmin account is in the sudoers group, you can use the following command:
 
-```
-
 ```bash
 grep sysadmin /etc/group
 ```
-
-```bash
 
 The output of this command should be empty. If the output of the command contains the string `sysadmin`, then there is another user who is a member of the sudoers group. In this case, you should remove the user from the sudoers group.
 
@@ -182,80 +158,50 @@ The output of this command should be empty. If the output of the command contain
 
 If you find a user who is part of the sudoers group, but they should not be, you should remove them from the group and document your findings. To remove a user from a group, you can use the following command:
 
-```
-
 ```bash
 usermod -G - username
 ```
 
-```bash
-
 For example, to remove the user `billy` from the sudoers group, you would use the following command:
-
-```
 
 ```bash
 usermod -G - billy
 ```
 
-```bash
-
 4. **Remove any users from the system that should not be there.**
 
 If you find any users who should not be on the system, you should remove them. To remove a user from the system, you can use the following command:
-
-```
 
 ```bash
 deluser username
 ```
 
-```bash
-
 For example, to remove the user `sally` from the system, you would use the following command:
-
-```
 
 ```bash
 deluser sally
 ```
 
-```bash
-
 5. **Verify that all non-admin users are part of the group developers.**
 
 If you find any non-admin users who are not part of the group developers, you should add them to the group. To add a user to a group, you can use the following command:
-
-```
 
 ```bash
 usermod -aG group username
 ```
 
-```bash
-
 For example, to add the user `adam` to the group developers, you would use the following command:
-
-```
 
 ```bash
 usermod -aG developers adam
 ```
 
-```bash
-
 6. **The users adam, billy, sally and max should only be members of the developers group and their own ("primary") groups. If you find any groups other than this, document and remove it.**
 
 The users adam, billy, sally and max should only be members of the developers group and their own ("primary") groups. If you find any groups other than this, you should document the group and remove it. To remove a group, you can use the following command:
 
-```
-
 ```bash
 groupdel groupname
-```
-
-```bash
-
 ```
 
 ## usermod options
@@ -559,3 +505,10 @@ sudo chmod 0600 /etc/shadow
 9. Save the relevant schedule pages as separate files (e.g. "Dealer schedule 0310 roulette.pdf").
 
 10. Compile all relevant evidence files into a folder for presentation to the prosecution.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [GNU Coreutils manual (ls, cp, mv, rm, chmod, chown)](https://www.gnu.org/software/coreutils/manual/)
+- [Linux man pages (useradd, usermod, sudo, crontab, journalctl)](https://man7.org/linux/man-pages/)
