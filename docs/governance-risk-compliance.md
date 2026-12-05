@@ -13,7 +13,7 @@ Data Leakage Prevention: This refers to the measures taken to prevent sensitive 
 
 Network Design: This refers to the design and configuration of the network to ensure that it is secure and protected from external threats. This can include secure system builds, patch management, and encryption standards.
 
-CIS Top 20 Controls: These are the top 20 cybersecurity controls recommended by the Center for Internet Security (CIS), which are widely considered to be best practices in the industry.
+CIS Critical Security Controls: A prioritized set of safeguards from the Center for Internet Security (CIS), widely considered industry best practice. Older versions listed 20 controls (the "CIS Top 20"); version 8 consolidated them into 18.
 
 ISO 27001: This is an international standard for information security management systems (ISMS), which provides a framework for managing and protecting sensitive information.
 
@@ -42,7 +42,7 @@ OWASP, or the Open Web Application Security Project, is primarily used for analy
     - A cold site is a space with very little setup. These are typically not set up until a disaster occurs, and there should be a strategy in place for rapid setup. While the costs of maintaining a cold site are less expensive, these are not ideal for mission-critical data.
     - A warm site is in between. For example, servers, hardware, software, and other equipment might be set up but not be loaded with the latest data. There should be a plan for getting this data in place.
 
-## Recovery and detection metrics (RTO, MTD)
+## Recovery and detection metrics (RTO, MTD, MTTD)
 
 RTO stands for Recovery Time Objective. It is a metric used in business continuity planning and disaster recovery to determine the maximum amount of time it should take to restore critical systems and services after an outage or disruption.
 
@@ -50,11 +50,13 @@ The RTO is typically determined during the business impact analysis (BIA) phase 
 
 To meet the RTO, organizations need to have a well-defined disaster recovery plan that includes backup and recovery procedures, redundancy, and failover mechanisms. Regular testing and maintenance of the disaster recovery plan are also necessary to ensure that the organization can meet its RTO in the event of a disruption.
 
-MTD stands for Mean Time to Detect or Mean Time to Discovery. It is a metric used in cybersecurity to measure the average amount of time it takes to detect a security incident or breach.
+MTD stands for Maximum Tolerable Downtime: the longest a business process can be unavailable before the damage becomes unacceptable. It's set during the business impact analysis, and the RTO must always be shorter than the MTD.
 
-MTD can also be broken down into different phases, such as time to detect initial compromise, time to detect lateral movement, and time to detect data exfiltration.
+Detection speed is measured separately as MTTD, mean time to detect: the average time between a compromise and its discovery.
 
-Organizations can improve their MTD by implementing strong security controls, such as intrusion detection and prevention systems, log monitoring and analysis, and threat intelligence feeds. Regular security assessments and penetration testing can also help to identify vulnerabilities and weaknesses in the organization's security posture.
+MTTD can also be broken down into different phases, such as time to detect initial compromise, time to detect lateral movement, and time to detect data exfiltration.
+
+Organizations can improve their MTTD by implementing strong security controls, such as intrusion detection and prevention systems, log monitoring and analysis, and threat intelligence feeds. Regular security assessments and penetration testing can also help to identify vulnerabilities and weaknesses in the organization's security posture.
 
 ## Risk Management Framework (RMF)
 
@@ -254,3 +256,20 @@ Some common examples of compensating controls include:
 ## RMF and FISMA
 
 The RMF process is used by federal agencies to comply with the Federal Information Security Management Act (FISMA) and is also used by some non-federal organizations as a best practice for managing and securing their information systems.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
+- [NIST SP 800-37 Rev. 2, Risk Management Framework](https://csrc.nist.gov/pubs/sp/800/37/r2/final)
+- [NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final)
+- [NIST SP 800-34 Rev. 1, Contingency Planning Guide (BIA, MTD, RTO)](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)
+- [NIST SP 800-122, Guide to Protecting the Confidentiality of PII](https://csrc.nist.gov/pubs/sp/800/122/final)
+- [ISO/IEC 27001:2022](https://www.iso.org/standard/27001)
+- [ISACA COBIT](https://www.isaca.org/resources/cobit)
+- [CIS Critical Security Controls v8.1](https://www.cisecurity.org/controls)
+- [Sarbanes-Oxley Act of 2002 (Public Law 107-204)](https://www.congress.gov/bill/107th-congress/house-bill/3763)
+- [GDPR, Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- [CVE Program](https://www.cve.org/)
+- [FIRST: Common Vulnerability Scoring System](https://www.first.org/cvss/)

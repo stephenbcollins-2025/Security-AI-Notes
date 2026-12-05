@@ -158,3 +158,9 @@ Cyclic Redundancy Check (CRC- A type of algorithm that checks for errors in data
 **Distributed Denial-of-Service (DDoS)** - A type of cyber attack where multiple compromised systems are used to target and overwhelm a single system, causing it to become unavailable to users.
 
 **Test to Tell Computers and Humans Apart (CAPTCHA)** - A system used to differentiate between humans and computer programs by requiring users to complete a task that is difficult for computers to perform.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [NIST CSRC Glossary](https://csrc.nist.gov/glossary)

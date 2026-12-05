@@ -128,10 +128,10 @@ ssh -l bandit0 -p 2220 bandit.labs.overthewire.org
 - "-p": creates parent directories if they don't exist
 - "-m": sets the directory permissions
 
-1. mv -1: The command "mv" is used to move or rename files or directories. "-1" option is used to display detailed information about the operation performed by the command.
+1. mv: The command "mv" is used to move or rename files or directories. The `-v` (verbose) option prints each file as it is moved, and `-i` asks before overwriting.
 
 2. rmdir: The command "rmdir" is used to remove an empty directory.
-    1. Rm -rf FILENAME	REMOVES DIR AND FILES INCLUDED
+    1. `rm -rf DIRECTORY` removes a directory and everything in it, without asking. Double-check the path first.
 
 3. top: The command "top" is used to display the real-time system performance and the processes running on the system.
 
@@ -205,7 +205,7 @@ The OS Kernel is the core component of the operating system that manages system 
 
 Daemons are background services that run continuously, ensuring that important functions, such as scheduling and printing, are working correctly. These small programs load after we boot or log into the computer.
 
-The OS Shell is the GUI interface between the user and the operating system. It allows the user to interact with the operating system and execute commands. Examples of shells include Bash, Tcsh/Csh, Ksh, Zsh, and Fish.
+The OS shell is the command-line interface between the user and the operating system. It allows the user to interact with the operating system and execute commands. Examples of shells include Bash, Tcsh/Csh, Ksh, Zsh, and Fish.
 
 Graphics Server is responsible for managing graphical applications and providing a graphical interface to the user. X-server is a graphical sub-system that allows graphical programs to run locally or remotely.
 
@@ -546,3 +546,12 @@ In the terminal, the command "ls -lah" is used to list files and directories in 
 - "-h": This option is used to display file sizes in a more human-readable format, such as using units like "K" for kilobytes, "M" for megabytes, and so on.
 
 So, when you run the "ls -lah" command in the terminal, it will list all files and directories in the current directory, including hidden files, with detailed information like permissions, owner, size, and the last modified timestamp. The file sizes will be displayed in a human-readable format.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [GNU Coreutils manual (ls, cp, mv, rm, chmod, chown)](https://www.gnu.org/software/coreutils/manual/)
+- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
+- [Filesystem Hierarchy Standard 3.0](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html)
+- [Linux man pages (useradd, usermod, sudo, crontab, journalctl)](https://man7.org/linux/man-pages/)

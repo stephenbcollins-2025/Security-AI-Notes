@@ -253,3 +253,14 @@ To update the Group Policy settings that are applied during the boot process, yo
 ```bash
 gpupdate /boot
 ```
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [UEFI Forum specifications](https://uefi.org/specifications)
+- [Microsoft Learn: Windows commands reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands)
+- [Microsoft Learn: PowerShell documentation](https://learn.microsoft.com/en-us/powershell/)
+- [Microsoft Learn: Group Policy overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)
+- [Microsoft Learn: Best practices for securing Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory)
+- [Microsoft Learn: Azure documentation](https://learn.microsoft.com/en-us/azure/)

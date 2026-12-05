@@ -272,38 +272,35 @@ This will create a list called list that contains the values 0, 1, 2, 3, 4, and 
 
 ## Loops over files
 
-Command expansion and list scripting are two different ways to execute commands in a shell script.
+Both scripts below create one directory per item in the current folder. They differ only in where the list of names lives.
 
-Command expansion is a feature of the shell that allows you to execute a command and then use the output of that command as input to another command. For example, the following command will list all of the files in the current directory and then use that list to create a new directory for each file:
+Loop over a wildcard (glob) directly. The shell expands `*` into the matching names:
 
 ```bash
-for file in *; do mkdir "$file"; done
+for file in *; do mkdir "$file.d"; done
 ```
 
-List scripting is a more complex way to execute commands in a shell script. It involves creating a list of commands and then executing the list one command at a time. For example, the following script will list all of the files in the current directory and then create a new directory for each file:
+Store the names in an array first, which is useful when you need to count, sort or reuse them:
 
 ```bash
 #!/bin/bash
-# Create a list of all of the files in the current directory.
-```
-
 files=( * )
-
-```bash
-# Iterate over the list of files and create a new directory for each file.
+echo "Found ${#files[@]} items"
 for file in "${files[@]}"; do
-mkdir "$file"
+  mkdir "$file.d"
 done
 ```
 
-Command expansion is generally simpler to use than list scripting, but it is less flexible. List scripting is more complex to use, but it is more flexible and allows you to execute more complex commands.
+**Command substitution** is a different feature: `$(command)` runs a command and inserts its output. For example, this loops over the lines of a file, one word at a time:
 
-Here is a table that summarizes the key differences between command expansion and list scripting:
+```bash
+for user in $(cut -d: -f1 /etc/passwd); do echo "$user"; done
+```
 
-| Feature | Command Expansion | List Scripting |
-|---|---|---|
-| Ease of use | Simpler | More complex |
-| Flexibility | Less flexible | More flexible |
-| Complexity | Less complex | More complex |
+Always quote variables (`"$file"`) so names containing spaces are handled as one item.
 
-Ultimately, the best way to execute commands in a shell script depends on the specific needs of the script. If you need to execute simple commands, command expansion is a good option. If you need to execute more complex commands or need more flexibility, list scripting is a better option.
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)

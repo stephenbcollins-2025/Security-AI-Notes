@@ -18,7 +18,7 @@ Duqu and Flame were sophisticated malware that were part of a cyber espionage ca
 
 DarkSeoul was a cyber attack by North Korea that targeted South Korean banks and media companies, while WannaCry was a global ransomware attack that affected hundreds of thousands of computers in over 150 countries, and was also attributed to North Korea.
 
-SeaDaddy and SeaDuke are malware campaigns that have been linked to a Russian hacking group known as CyberBears, who are suspected to have interfered in the 2016 US Presidential election.
+SeaDuke (also called SeaDaddy) is a backdoor used by APT29, a Russian espionage group also known as Cozy Bear and The Dukes. The US government attributes APT29 to Russia's Foreign Intelligence Service (SVR). APT29 and a second Russian group, APT28 (Fancy Bear), were both inside the Democratic National Committee's network before the 2016 US presidential election.
 
 These examples illustrate the seriousness of cyber threats and the need for strong cybersecurity measures. In the real world, companies and governments invest heavily in cybersecurity to prevent such attacks and protect their data, infrastructure, and reputation.
 
@@ -30,7 +30,7 @@ Emotet is a sophisticated banking Trojan that has evolved into a modular malware
 
 ### Disakil
 
-Disakil is a type of malware that targets Point-of-Sale (POS) systems. It can steal credit card information and other sensitive data from these systems, which can then be used for fraudulent purchases. Disakil spreads through spear-phishing emails and can be difficult to detect.
+Disakil is a destructive wiper from the KillDisk family, not point-of-sale malware. It was used alongside BlackEnergy against Ukrainian energy and media companies in 2015–2016, where it overwrote files and made systems unbootable to slow down recovery after the attacks.
 
 ### Ghost RAT
 
@@ -70,7 +70,7 @@ Orangeworm is a cyber espionage group that targets healthcare organizations in t
 
 ### BlankSlate
 
-BlankSlate is a type of malware that can steal sensitive information such as login credentials and credit card numbers. It spreads through spear-phishing emails and can be difficult to detect because it is designed to avoid detection by antivirus software.
+BlankSlate was a malicious spam (malspam) campaign, active in 2016 and 2017, rather than a single piece of malware. Its emails usually had an empty body and a zipped attachment. Opening the attachment ran a script that downloaded ransomware, most often Cerber, and sometimes Locky or Sage 2.0.
 
 ### BadRabbit
 
@@ -85,3 +85,16 @@ A malware strain that is designed to infect ATMs and allow attackers to steal ca
 A vulnerability in Microsoft Office that was discovered in 2017. The vulnerability allowed attackers to remotely execute code on victims' computers and was widely exploited by a variety of threat actors.
 
 Overall, these threats and vulnerabilities highlight the ongoing and ever-evolving nature of cybersecurity threats. It is important for organizations and individuals to stay vigilant and up-to-date on the latest threats and mitigation strategies to protect themselves from potential attacks.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [MITRE ATT&CK: APT29 (G0016)](https://attack.mitre.org/groups/G0016/)
+- [MITRE ATT&CK: SeaDuke (S0053)](https://attack.mitre.org/software/S0053/)
+- [MITRE ATT&CK: BlackEnergy (S0089)](https://attack.mitre.org/software/S0089/)
+- [MITRE ATT&CK: KillDisk (S0607)](https://attack.mitre.org/software/S0607/)
+- [MITRE ATT&CK: WannaCry (S0366)](https://attack.mitre.org/software/S0366/)
+- [CISA: Emotet malware advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-280a)
+- [MITRE ATT&CK for ICS: Triton (S1009)](https://attack.mitre.org/software/S1009/)
+- [Palo Alto Networks Unit 42: Blank Slate malspam campaign](https://unit42.paloaltonetworks.com/unit42-blank-slate-campaign-takes-advantage-hosting-providers-spread-ransomware/)
