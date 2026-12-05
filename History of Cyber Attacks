@@ -35,7 +35,7 @@ These examples illustrate the seriousness of cyber threats and the need for stro
 
 12. BlankSlate: BlankSlate is a type of malware that can steal sensitive information such as login credentials and credit card numbers. It spreads through spear-phishing emails and can be difficult to detect because it is designed to avoid detection by antivirus software.
 
-13. BadRabbit: BadRabbit is a type of ransomware that spreads through fake Adobe Flash updates. It
+13. BadRabbit: BadRabbit is a type of ransomware that spreads through fake Adobe Flash updates on compromised websites. First seen in October 2017, it mainly hit organizations in Russia and Ukraine. It encrypts files, demands a Bitcoin ransom, and spreads across networks using stolen credentials and the EternalRomance exploit.
 
 - Ploutus ATM: A malware strain that is designed to infect ATMs and allow attackers to steal cash. It was first discovered in 2013 and has been used in attacks around the world.
 

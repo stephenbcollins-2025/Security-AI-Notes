@@ -50,7 +50,6 @@ chmod u+rwx , g+rwx ,o+x directory
 
 This command will change the permissions of the directory ' di rectory ' to read-write for the owner and group, and execute for everyone else. The ' u ' in the command stands for owner, the 'g ' stands for group, the ' o' stands for other, the ' + ' stands for add, the ' r' stands for read, the 'w' stands for write, and the 'x ' stands for execute. 
 
-https://docs.google.com/document/d/17NpSL12qigk1ZZ7AaYA3U32MqtzjxJNdnlB9Ti4FhlA/edit?usp=sharing
 
 https://overthewire.org/wargames/bandit/
 ssh -l bandit0 -p 2220 bandit.labs.overthewire.org 
@@ -109,7 +108,7 @@ tells sed to replace all instances of the string ' old ' , not just the first on
 Sed is a powerful tool that can be used for a variety of tasks. If you are working with text files, it is a good tool to know. 
 Google it 
 tell me more commands 
-Sure, here are some more sed commands: 
+More sed commands:
 s/ old/ new/ 
 s/old/new/g 
 'c/old/ new/ 
@@ -127,7 +126,7 @@ These are just a few of the many sed commands that are available. For more infor
 documentation. 
 
 how to use sed 
-Sure, here are the basic steps on how to use sed: 
+Basic steps for using sed:
 1. Open a terminal window. 
 2. Type the following command to start sed: 
 Code snippet 
@@ -152,7 +151,7 @@ To delete all the lines that start with the word "spam":
 sed '/spam/d' file.txt 
 
 how Use the awk command to isolate the time and username fields out from this file 
-Sure, here is the command to use AWK to isolate the time and username fields out from the file: 
+Using AWK to isolate the time and username fields from a file:
 Code snippet 
 awk -F' 
 ' '{print $1, $3}' 
@@ -174,7 +173,7 @@ Code snippet
 2023-04-27 user3 
 Use code with caution. Learn more 
 
-Sure, here are some code examples with descriptions of chmod: 
+chmod examples with descriptions:
 Change the permissions of a file to read-only for the owner: 
 Code snippet 
 chmod a-w file 
@@ -486,7 +485,7 @@ The "adm" group in Linux stands for "Audit". It is used to grant users access to
 
 The "adm" group may be used to grant audit access to a security or compliance team, allowing them to review system logs and identify any security incidents or policy violations. This can help with maintaining compliance with industry regulations or internal security policies. The users in the "adm" group would have access to the logs via the system's logging tools, which can be configured to provide real-time alerts or scheduled reports.
 
-Sure, here are the steps and commands you can use to accomplish the tasks described in the activity:
+Steps and commands for the activity:
 
 1. To create a new group for standard users:
     - Use the `addgroup` command to create a new group called `standard_users`.
@@ -522,7 +521,7 @@ auditing the users and groups on the system, creating a new group, removing unau
 
 7. To ensure that the users adam, billy, sally, and max are only members of the developers group and their own groups, use the command `id [username]` to display the user's ID info, including their primary group. Document any groups other than this and remove them with the command `groupdel [groupname]`. For example, to remove the group "suspicious_group", use the command `groupdel suspicious_group`.
 
-Sure. Here are the steps on how to audit users and groups on a Linux system:
+How to audit users and groups on a Linux system:
 
 1. **Check every user's UID and GID.**
 
@@ -656,7 +655,7 @@ This command will search for the word "watched" in the file "mytext.txt", ignori
 A watched pot never boils.
 ```
 
-Sure! I'll explain the different options for the grep command, which is a command-line tool used for searching files for specific patterns or words.
+The grep command is a command-line tool used for searching files for specific patterns or words. Its main options:
 
 The first option is -m or --max-count. This option allows you to stop reading a file after a certain number of matching lines. For example, if you're searching a log file and you only want to see the first 10 lines that match a certain pattern, you can use the -m option followed by the number 10. This can be useful in situations where you're dealing with large files and you don't want to wait for the entire file to be searched.
 
@@ -676,7 +675,7 @@ Finally, the grep command has options for controlling the context lines that are
 
  All of these options place a line containing a group separator (--) between contiguous groups of matches.
 
-Sure, I'd be happy to explain the various options available for the 'grep' command to a beginner IT student!
+grep options explained for beginners:
 
 The 'grep' command is a utility tool in Unix and Linux systems that allows you to search for patterns within files or streams of data. It is a powerful tool that can be used to quickly find specific pieces of text in a large amount of data.
 
@@ -900,9 +899,7 @@ This command would remove the `user2` user from the system.
 By following these steps, you can audit users and groups on your system and remove malicious users.
 
 su max (password: lakers) to switch to max's user. Run touch /home/max/my_file Run sudo less /home/max/my_file 
-ChatGPT
 
-From <https://chat.openai.com/?__cf_chl_tk=7LM0X9M1RDS5zdGSlLLtop8UG1mtIVSpY74VZaEP2tY-1680534699-0-gaNycGzNDKU> 
 
 The command "sudo apt install auditd -y" installs the auditd package on a Debian-based Linux system using the APT package manager. The "sudo" command is used to run the installation with administrative privileges, while "apt" is the command-line tool used to manage packages in Debian-based Linux distributions. The "install" argument specifies that we want to install a new package, "auditd" in this case. The "-y" option is used to automatically answer "yes" to any prompts that may appear during the installation process, allowing for a non-interactive installation. The auditd package is a daemon that provides a comprehensive auditing system for monitoring security-related events on a Linux system.
 
@@ -1123,17 +1120,9 @@ For example, to ensure that the /etc/shadow file can only be read and written by
 ```
 sudo chmod 0600 /etc/shadow
 ```
-1. Download the roulette player data file for the week of March 10 using the following command:
+1. Download the roulette player data file for the week of March 10 from the course lab materials.
 
-```
-wget https://s3.amazonaws.com/video.udacity-data.com/topher/2019/March/5c7ffa9a_roulette/roulette\ player\ data\ 0310.csv
-```
-
-2. Download the employee dealer schedule file for the week of March 10 using the following command:
-
-```
-wget https://s3.amazonaws.com/video.udacity-data.com/topher/2019/March/5c7ffa9a_roulette/Dealer-schedule-0310.pdf
-```
+2. Download the employee dealer schedule file for the week of March 10 from the course lab materials.
 
 3. Open the roulette player data file in a spreadsheet application such as Microsoft Excel or Google Sheets.
 
@@ -1463,7 +1452,7 @@ In the terminal, the command "ls -lah" is used to list files and directories in 
 
 So, when you run the "ls -lah" command in the terminal, it will list all files and directories in the current directory, including hidden files, with detailed information like permissions, owner, size, and the last modified timestamp. The file sizes will be displayed in a human-readable format.
 
-Sure. Here are the explanations of the operators you mentioned:
+Explanations of these operators:
 • = : Checks if two strings are equal. For example, the following expression will evaluate to True:
 "hello" = "hello"
 • != : Checks if two strings are not equal. For example, the following expression will evaluate to True:
@@ -1481,7 +1470,7 @@ Sure. Here are the explanations of the operators you mentioned:
 • -f /path_to/file : Checks for existence of a file. For example, the following expression will evaluate to True if the file "/tmp/myfile.txt" exists:
 -f /tmp/myfile.txt
 
-Sure. The required boiler plate line to add to the top of a bash script so that your computer knows it's a bash script is:
+The required boiler plate line to add to the top of a bash script so that your computer knows it's a bash script is:
 #!/bin/bash
 This line tells the computer that the file is a bash script and that it should be executed using the bash shell.
 Here is an example of a bash script with the required boiler plate line at the top:
@@ -1492,7 +1481,7 @@ This script will print the following output to the console:
 Code snippet
 Hello, world!
 
-Sure. In bash, a list is a sequence of values that are enclosed in square brackets. For example, the following is a list of three strings:
+In bash, a list is a sequence of values that are enclosed in square brackets. For example, the following is a list of three strings:
 Code snippet
 ["a", "b", "c"]
 You can access the individual values in a list by using their index. The index starts at 0, so the first value in the list is at index 0, the second value is at index 1, and so on. For example, the following command will print the first value in the list:
@@ -1530,7 +1519,6 @@ Code snippet
 a
 b
 c
-I hope this helps! Let me know if you have any other questions.
 
 In shell scripting, a list is a sequence of commands that are executed sequentially. Lists allow you to control the flow of execution and perform multiple operations based on certain conditions. There are two types of lists: AND lists and OR lists.
 
@@ -1580,7 +1568,6 @@ Code snippet
 file1.txt
 file2.txt
 file3.txt
-I hope this helps! Let me know if you have any other questions.
 
 Yes, the dollar sign ($) is used to access a variable in bash. For example, if you have a variable called my_variable that is set to the value "hello", then the following command will print the value of the variable:
 Code snippet
@@ -1592,9 +1579,8 @@ You can also use the dollar sign to access the value of a variable in a command.
 Code snippet
 echo $my_variable > hello.txt
 This will create a new file called hello.txt in the current directory and write the value of the variable my_variable to the file.
-I hope this helps! Let me know if you have any other questions.
 
-Sure. In bash, an index is a number that is used to access a value in a list. The index starts at 0, so the first value in the list is at index 0, the second value is at index 1, and so on. For example, if you have a list called my_list that contains the values "a", "b", and "c", then the following command will print the first value in the list:
+In bash, an index is a number that is used to access a value in a list. The index starts at 0, so the first value in the list is at index 0, the second value is at index 1, and so on. For example, if you have a list called my_list that contains the values "a", "b", and "c", then the following command will print the first value in the list:
 Code snippet
 echo "${my_list[0]}"
 This will print the following output:
@@ -1610,9 +1596,8 @@ Code snippet
 a
 b
 c
-I hope this helps! Let me know if you have any other questions.
 
-Sure. To convert the range 0..5 to a list 0-5, you can use the following bash command:
+To convert the range 0..5 to a list 0-5, you can use the following bash command:
 Code snippet
 list=(0 1 2 3 4 5)
 This will create a list called list that contains the values 0, 1, 2, 3, 4, and 5.
@@ -1620,7 +1605,6 @@ You can also use the following bash command to create a list from a range:
 Code snippet
 list=( $(seq 0 5) )
 This will create a list called list that contains the values 0, 1, 2, 3, 4, and 5.
-I hope this helps! Let me know if you have any other questions.
 
 Command expansion and list scripting are two different ways to execute commands in a shell script.
 Command expansion is a feature of the shell that allows you to execute a command and then use the output of that command as input to another command. For example, the following command will list all of the files in the current directory and then use that list to create a new directory for each file:
