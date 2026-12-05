@@ -132,10 +132,9 @@ These are command-line tools that are used to search for a specific pattern in a
 
 For example, suppose you have a text file called "mytext.txt" that contains the following lines:
 
-```bash
 The quick brown fox jumps over the lazy dog.
+
 A watched pot never boils.
-```
 
 If you want to search for the word "fox" in the file, you can use the following command:
 
@@ -242,3 +241,11 @@ This option tells 'grep' to print a certain number of lines of leading context b
 This option tells 'grep' to print a certain number of lines of both leading and trailing context around each matched line.
 
 You can use different options to modify the behavior of grep. For example, you can use the "-i" option to ignore case, or the "-r" option to search recursively through directories.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [GNU grep manual](https://www.gnu.org/software/grep/manual/)
+- [GNU sed manual](https://www.gnu.org/software/sed/manual/)
+- [GNU Awk User's Guide](https://www.gnu.org/software/gawk/manual/)

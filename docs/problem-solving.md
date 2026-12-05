@@ -31,7 +31,6 @@ A structured way to challenge assumptions, weigh alternatives and reach a defens
 12. Null Hypothesis: The null hypothesis is the opposite of the main hypothesis, and it's useful for anomalous data. It helps to avoid becoming entrenched in one explanation and encourages considering all possible explanations.
 
 13. Be on the lookout for inconsistent data: Inconsistent data can be a red flag that something is not right. It's important to be vigilant and check for inconsistencies in the data.
-14. HOLYOATNINCONSISTENCY is an acronym that stands for "Highly Obvious Little Yields Occur After Taking Non-Intuitive Next Steps Involving Novelty, Creativity, and/or Surprising Results." It reminds us to be open to unexpected results and to approach data evaluation with creativity and a willingness to explore non-intuitive solutions.
 
 - Identifying and protecting things that are important to the company (Asset Management)
 - Figuring out what the company does and who it's important to (Business Environment)
@@ -83,3 +82,9 @@ A structured way to challenge assumptions, weigh alternatives and reach a defens
     b. Telnet: `sudo apt-get remove telnetd xinetd`
 
     c. IMAP/POP3: `sudo apt-get remove dovecot-imapd dovecot-pop3d`
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [NIST SP 800-61 Rev. 3, Incident Response Recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)

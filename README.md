@@ -55,7 +55,8 @@ See the full [role and task guide](docs/at-work.md).
 
 - [x] Remove pasted chatbot text and private links; add a license
 - [x] Reorganize into topic pages and publish as a website
-- [ ] Verify every page against primary sources (NIST, MITRE ATT&CK, OWASP, RFCs) and remove duplicates
+- [x] Fix known factual errors and add primary sources (NIST, MITRE ATT&CK, OWASP, IANA, RFCs) to every page
+- [ ] Line-by-line review of every page against its sources, and merge overlapping sections
 - [ ] Add an AI security section: prompt injection, data poisoning, OWASP Top 10 for LLM applications, NIST AI RMF
 
 ## Build the site locally

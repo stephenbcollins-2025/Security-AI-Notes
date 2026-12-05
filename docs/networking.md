@@ -17,9 +17,9 @@ Private LANs use IP addresses from Class A, B, and C ranges that are reserved fo
 
 The network numbers for private IP addresses are 10.0.0.0, 172.16.0.0 to 172.31.0.0, and 192.168.0.0 to 192.168.255.0. These IP addresses are used for internal networks and are not accessible from the public internet.
 
-The network mask is used to determine the network portion and the host portion of an IP address. The number of networks and the number of hosts per network depend on the network mask. A network mask of 255.0.0.0 creates 126 networks with up to 16,383 hosts per network for Class A addresses. A network mask of 255.255.0.0 creates 16,383 networks with up to 254 hosts per network for Class B addresses. A network mask of 255.255.255.0 creates 65,024 networks with up to 254 hosts per network for Class C addresses.
+The network mask is used to determine the network portion and the host portion of an IP address. The number of usable hosts per network is 2^(host bits) − 2, because the all-zeros (network) and all-ones (broadcast) addresses can't be assigned. Under the original classful scheme, a 255.0.0.0 (/8) mask gives Class A 126 usable networks with up to 16,777,214 hosts each; 255.255.0.0 (/16) gives Class B 16,384 networks with up to 65,534 hosts each; and 255.255.255.0 (/24) gives Class C 2,097,152 networks with up to 254 hosts each. Modern networks use CIDR, so any prefix length is allowed: a /26, for example, has 62 usable hosts.
 
-There are two types of IP addresses: IPV4 and IPV6. IPV4 addresses are 32 bits or 4 bytes long and look like 111.111.111.111. IPV6 addresses are longer and look like FE80:45K:DKK3:DKE3:456K.
+There are two versions of IP address in use: IPv4 and IPv6. IPv4 addresses are 32 bits (4 bytes) long and are written as four decimal numbers from 0 to 255, such as `192.168.1.10`. IPv6 addresses are 128 bits long and are written as eight groups of four hexadecimal digits, such as `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. Leading zeros can be dropped and one run of all-zero groups can be replaced with `::`, giving `2001:db8:85a3::8a2e:370:7334`. Addresses starting with `fe80::` are link-local and only work on the local network segment.
 
 NAT, or Network Address Translation, is a technique used to allow devices on a private network to access the internet using a single public IP address. Private IP address space refers to a range of IP addresses that are reserved for private LANs and not used on the public internet. An example of a private IP address space is the range 192.168.0.0 - 192.168.255.255.
 
@@ -151,46 +151,46 @@ RDP is widely used in business environments, IT support services, remote work sc
 
 ## Common ports reference
 
-Common ports and their descriptions:
+Well-known ports, checked against the IANA Service Name and Transport Protocol Port Number Registry.
 
-| Port Number | Protocol | Description |
+| Port | Transport | Service |
 |---|---|---|
-| 20 | TCP | File Transfer Protocol (FTP) data connection |
-| 21 | TCP | File Transfer Protocol (FTP) control connection |
-| 22 | TCP | Secure Shell (SSH) |
-| 23 | TCP | Telnet |
-| 25 | TCP | Simple Mail Transfer Protocol (SMTP) |
-| 53 | UDP | Domain Name System (DNS) |
-| 67 | UDP | Dynamic Host Configuration Protocol (DHCP) client |
-| 68 | UDP | Dynamic Host Configuration Protocol (DHCP) server |
-| 79 | TCP | Finger |
-| 80 | TCP | Hypertext Transfer Protocol (HTTP) |
-| 110 | POP3 | Post Office Protocol (POP3) |
-| 135 | TCP | Microsoft Windows Server Message Block (SMB) |
-| 137 | UDP | NetBIOS Name Service (NBNS) |
-| 139 | TCP | NetBIOS Datagram Service (NBDS) |
-| 143 | TCP | Internet Message Access Protocol (IMAP) |
-| 443 | TCP | Hypertext Transfer Protocol Secure (HTTPS) |
-| 465 | TCP | Secure SMTP (SMTPS) |
-| 512 | TCP | Remote Login (rlogin) |
-| 513 | TCP | Remote Shell (rsh) |
-| 514 | TCP | Line Printer Daemon (LPD) |
-| 515 | TCP | Printer Service (spoolsv) |
+| 20, 21 | TCP | FTP data (20) and control (21) |
+| 22 | TCP | SSH, SCP and SFTP |
+| 23 | TCP | Telnet (unencrypted, avoid) |
+| 25 | TCP | SMTP (server-to-server email) |
+| 53 | UDP, TCP | DNS |
+| 67, 68 | UDP | DHCP server (67) and client (68) |
+| 69 | UDP | TFTP |
+| 80 | TCP | HTTP |
+| 88 | TCP, UDP | Kerberos |
+| 110 | TCP | POP3 |
+| 123 | UDP | NTP |
+| 135 | TCP | Microsoft RPC endpoint mapper |
+| 137–139 | UDP, TCP | NetBIOS name (137), datagram (138) and session (139) services |
+| 143 | TCP | IMAP |
+| 161, 162 | UDP | SNMP and SNMP traps |
+| 389 | TCP, UDP | LDAP |
+| 427 | TCP, UDP | Service Location Protocol (SLP) |
+| 443 | TCP | HTTPS |
+| 445 | TCP | SMB (Windows file sharing) |
+| 465 | TCP | SMTP over implicit TLS (submission) |
+| 514 | UDP | Syslog |
+| 515 | TCP | Line Printer Daemon (LPD) |
+| 587 | TCP | SMTP submission with STARTTLS |
+| 636 | TCP | LDAP over TLS (LDAPS) |
 | 993 | TCP | IMAP over TLS |
 | 995 | TCP | POP3 over TLS |
-| 1719 | TCP | Real Time Streaming Protocol (RTSP) |
-| 389 | TCP | Lightweight Directory Access Protocol (LDAP) |
-| 427 | TCP | SLP (Service Location Protocol) |
-| 5000 | TCP | X11 |
-| 5060 | TCP | Session Initiation Protocol (SIP) |
-| 5061 | TCP | Secure Session Initiation Protocol (SRTP) |
-| 5353 | TCP | Kerberos |
-| 5480 | TCP | Real Time Transport Protocol (RTP) |
-| 636 | TCP | Secure LDAP |
-| 17500 | TCP | Real Time Streaming Protocol (RTSP) over HTTPS |
-| 1900 | UDP | Simple Service Discovery Protocol (SSDP) |
-| 3702 | TCP | Trivial File Transfer Protocol (TFTP) |
-| 49152-65535 | Dynamic | Dynamic and/or private |
+| 1719 | UDP | H.323 gatekeeper (RAS) |
+| 1900 | UDP | SSDP (UPnP discovery) |
+| 3389 | TCP | Remote Desktop Protocol (RDP) |
+| 3702 | UDP | WS-Discovery |
+| 5060, 5061 | TCP, UDP | SIP (5060) and SIP over TLS (5061) |
+| 5353 | UDP | Multicast DNS (mDNS) |
+| 6000–6063 | TCP | X11 |
+| 49152–65535 | TCP, UDP | Dynamic or private (ephemeral) ports |
+
+The legacy BSD remote services on 512 (rexec), 513 (rlogin) and 514/TCP (rsh) send credentials in clear text and should be disabled.
 
 ## Ports explained
 
@@ -286,7 +286,7 @@ Here is a table that summarizes the key differences between routers, switches, a
 
 ## Wireless Application Protocol (WAP)
 
-WAP stands for Wireless Application Protocol. It is a set of standards that allows mobile devices to access the Internet and other information services. WAP was developed by the Wireless Application Protocol Forum (WAP Forum), which was founded in 1998.
+In Security+ and most network diagrams, WAP means **wireless access point**: the device that connects Wi-Fi clients to the wired network. This section is about the other meaning. WAP also stands for Wireless Application Protocol. It is a set of standards that allows mobile devices to access the Internet and other information services. WAP was developed by the Wireless Application Protocol Forum (WAP Forum), which was founded in 1998.
 
 WAP uses a different set of protocols than the Internet, which is why it is sometimes referred to as the "Wireless Internet." WAP uses a simpler subset of the HTTP protocol, called Wireless Hypertext Transfer Protocol (WHTTP), and a markup language called Wireless Markup Language (WML). WML is similar to HTML, but it is designed for small screens and limited bandwidth.
 
@@ -329,3 +329,16 @@ When configuring a DMZ, it is important to follow best practices to minimize sec
 - Keeping all software up to date.
 
 By following these best practices, you can help to protect your network from attacks.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [IANA Service Name and Transport Protocol Port Number Registry](https://www.iana.org/assignments/service-names-port-numbers/)
+- [RFC 791, Internet Protocol (IPv4)](https://www.rfc-editor.org/rfc/rfc791)
+- [RFC 1918, Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)
+- [RFC 4632, Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632)
+- [RFC 4291, IPv6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291)
+- [RFC 5952, Recommendation for IPv6 Address Text Representation](https://www.rfc-editor.org/rfc/rfc5952)
+- [RFC 9293, Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)
+- [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131)

@@ -185,27 +185,37 @@ Overall, the Pwn Phone is a powerful tool that can be used to improve the securi
 
 ## Capturing traffic with tcpdump
 
-**The command you provided is:**
+`tcpdump` captures packets from a network interface. A common mistake is typing `-1` (the number one) instead of `-i` (interface):
 
 ```bash
-tcpdump -1 enp0s3 port 443 -v sniffysnif
-
-This command uses the `tcpdump` utility to capture network traffic on interface `enp0s3`. Here's what each option does:
-
-- `-1`: This option sets the capture buffer to a size of 1 packet. It ensures that only a single packet is captured and then tcpdump exits.
-- `enp0s3`: Specifies the network interface to capture traffic on. Replace it with the correct interface name on your system.
-- `port 443`: Filters the captured traffic to only include packets with a source or destination port of 443. In this case, it captures traffic related to the HTTPS protocol.
-- `-v`: Enables verbose output, providing more detailed information about the captured packets.
-- `sniffysnif`: It seems there is a typo or an extra argument "sniffysnif" at the end of the command. If it's intended to be a capture file name, it should be specified after the options and interface name.
-
-To correct the command and capture the packets on interface `enp0s3`, with a capture file named "sniffysnif", you can use the following command:
-
+tcpdump -1 enp0s3 port 443 -v sniffysnif     # wrong
 ```
+
+The corrected command captures HTTPS traffic on `enp0s3` and saves it to a file you can open in Wireshark:
 
 ```bash
-tcpdump -i enp0s3 port 443 -v -w sniffysnif
+sudo tcpdump -i enp0s3 port 443 -v -w sniffysnif.pcap
 ```
 
-```bash
+| Option | What it does |
+|---|---|
+| `-i enp0s3` | Capture on interface `enp0s3`. List interfaces with `tcpdump -D` or `ip link` |
+| `port 443` | Only keep packets to or from port 443 (HTTPS) |
+| `-v` | Verbose output |
+| `-w file.pcap` | Write raw packets to a file instead of printing them |
+| `-c 100` | Stop after 100 packets |
+| `-nn` | Don't resolve hostnames or port names, which is faster |
 
-```
+Read a saved capture with `tcpdump -r sniffysnif.pcap`. Only capture traffic on networks you own or are authorized to monitor.
+
+## Sources
+
+Primary references for this page. When a note here disagrees with one of these, the source wins.
+
+- [Wireshark documentation](https://www.wireshark.org/docs/)
+- [Nmap reference guide](https://nmap.org/book/man.html)
+- [tcpdump manual page](https://www.tcpdump.org/manpages/tcpdump.1.html)
+- [Metasploit documentation](https://docs.metasploit.com/)
+- [PortSwigger: Burp Suite documentation](https://portswigger.net/burp/documentation)
+- [Splunk documentation](https://docs.splunk.com/)
+- [Git reference manual](https://git-scm.com/docs)
