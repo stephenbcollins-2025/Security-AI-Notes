@@ -1,0 +1,70 @@
+site_name: Security-AI-Notes
+site_description: Practical field guide to cybersecurity and AI security, with plain-language concepts, copy-ready commands and how each applies at work.
+site_url: https://stephenbcollins-2025.github.io/Security-AI-Notes/
+repo_url: https://github.com/stephenbcollins-2025/Security-AI-Notes
+repo_name: stephenbcollins-2025/Security-AI-Notes
+edit_uri: edit/main/docs/
+copyright: Text licensed under CC BY 4.0
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+
+nav:
+  - Home: index.md
+  - At work: at-work.md
+  - Foundations:
+      - Security fundamentals: security-fundamentals.md
+      - Attack types: attacks.md
+      - Notable cyber attacks: history.md
+      - Cryptography and passwords: cryptography-and-passwords.md
+      - Governance, risk and compliance: governance-risk-compliance.md
+      - Problem solving: problem-solving.md
+  - Networking: networking.md
+  - Linux:
+      - Linux fundamentals: linux-fundamentals.md
+      - Users, groups and permissions: users-groups-permissions.md
+      - "Text processing: grep, sed and AWK": text-processing.md
+      - Logs and scheduling: logs-and-scheduling.md
+      - Backups and archives: backups-and-archives.md
+      - Bash scripting: bash-scripting.md
+  - Windows and cloud: windows-and-cloud.md
+  - Security tools: tools.md
+  - Acronyms: acronyms.md
+
+validation:
+  links:
+    anchors: warn
